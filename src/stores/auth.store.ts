@@ -5,6 +5,8 @@ interface AuthStore {
   accessToken: string | null;
   user: AuthUser | null;
   updateAuth: (accessToken: string | null, user: AuthUser | null) => void;
+  isAuthInitialized: boolean;
+  setIsAuthInitialized: (isAuthInitialized: boolean) => void;
 }
 
 export const useAuthStore = create<AuthStore>((set) => ({
@@ -15,4 +17,6 @@ export const useAuthStore = create<AuthStore>((set) => ({
       accessToken,
       user,
     }),
+  isAuthInitialized: false,
+  setIsAuthInitialized: (isAuthInitialized) => set({ isAuthInitialized }),
 }));
