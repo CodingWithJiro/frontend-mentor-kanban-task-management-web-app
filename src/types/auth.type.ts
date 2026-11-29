@@ -7,6 +7,7 @@ export interface AuthUser {
   name: string;
   username: string;
   email: string;
+  avatarUrl: string | null;
 }
 export interface AuthResponse {
   message: string;
