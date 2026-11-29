@@ -187,7 +187,6 @@ export async function refreshAccessToken(req: Request, res: Response) {
   }
   const newAccessToken = await generateAccessToken(userId);
   setRefreshTokenCookie(res, newRefreshToken, newRefreshTokenMaxAge);
-
   return res.status(200).json({
     message: 'Access token refreshed successfully.',
     accessToken: newAccessToken,
