@@ -62,6 +62,7 @@ export async function registerAccount(req: Request, res: Response) {
         name: user.name,
         username: user.username,
         email: user.email,
+        avatarUrl: user.avatarUrl,
       },
       message: 'New user registered successfully.',
     });
@@ -110,6 +111,7 @@ export async function loginAccount(req: Request, res: Response) {
       name: user.name,
       username: user.username,
       email: user.email,
+      avatarUrl: user.avatarUrl,
     },
   });
 }
@@ -143,6 +145,22 @@ export async function refreshAccessToken(req: Request, res: Response) {
     Date.now() + newRefreshTokenMaxAge,
   );
   const now = new Date();
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: {
+      id: true,
+      name: true,
+      username: true,
+      email: true,
+      avatarUrl: true,
+    },
+  });
+  if (!user) {
+    clearRefreshTokenCookie(res);
+    return res
+      .status(401)
+      .json({ message: 'Invalid or expired refresh token.' });
+  }
   const isRotated = await prisma.$transaction(async (tx) => {
     const revokedToken = await tx.refreshToken.updateMany({
       where: {
@@ -172,6 +190,7 @@ export async function refreshAccessToken(req: Request, res: Response) {
   return res.status(200).json({
     message: 'Access token refreshed successfully.',
     accessToken: newAccessToken,
+    user,
   });
 }
 
