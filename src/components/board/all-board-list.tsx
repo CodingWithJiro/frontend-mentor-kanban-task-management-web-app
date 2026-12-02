@@ -1,27 +1,19 @@
-import useBoards from '@/hooks/use-boards';
-import { useBoardStore } from '@/stores/board.store';
-import { useEffect } from 'react';
-import { FolderOpenDot, RefreshCw } from 'lucide-react';
+import useAllBoardList from '@/hooks/use-all-board-list';
+import { RefreshCw, FolderOpenDot } from 'lucide-react';
 import Skeleton from '../ui/skeleton';
 
 export default function AllBoardList() {
-  const { data, isLoading, isError, refetch } = useBoards();
-  const selectedBoardId = useBoardStore((state) => state.selectedBoardId);
-  const setSelectedBoardId = useBoardStore((state) => state.setSelectedBoardId);
-
-  useEffect(() => {
-    if (!data?.length) return;
-    const selectedBoardExists = data.some(({ id }) => id === selectedBoardId);
-    if (!selectedBoardExists) setSelectedBoardId(data[0].id);
-  }, [data, selectedBoardId, setSelectedBoardId]);
-
-  const handleClick = (id: number) => {
-    setSelectedBoardId(id);
-  };
-
-  const hasNoBoards = data?.length === 0;
-  const hasBoards = data && data.length > 0;
-  const totalBoards = !data ? '' : `(${data.length})`;
+  const {
+    data,
+    isLoading,
+    isError,
+    refetch,
+    hasNoBoards,
+    hasBoards,
+    totalBoards,
+    selectedBoardId,
+    handleClick,
+  } = useAllBoardList();
 
   return (
     <>
@@ -61,7 +53,8 @@ export default function AllBoardList() {
             No boards found
           </li>
         )}
-        {hasBoards &&
+        {data &&
+          hasBoards &&
           data.map(({ id, name }) => {
             const isSelected = id === selectedBoardId;
 
