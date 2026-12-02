@@ -1,10 +1,11 @@
 import useBoards from '@/hooks/use-boards';
 import { useBoardStore } from '@/stores/board.store';
 import { useEffect } from 'react';
+import { FolderOpenDot, RefreshCw } from 'lucide-react';
 import Skeleton from '../ui/skeleton';
 
 export default function AllBoardList() {
-  const { data, isLoading, isError, error } = useBoards();
+  const { data, isLoading, isError, refetch } = useBoards();
   const selectedBoardId = useBoardStore((state) => state.selectedBoardId);
   const setSelectedBoardId = useBoardStore((state) => state.setSelectedBoardId);
 
@@ -36,8 +37,30 @@ export default function AllBoardList() {
             </div>
           </li>
         )}
-        {isError && <p>{error.message}</p>}
-        {hasNoBoards && <p>No boards found.</p>}
+        {isError && !data && (
+          <li>
+            <div className="text-heading-m flex w-full items-center justify-between gap-3 rounded-r-full px-6 py-3.5 font-bold">
+              <div className="text-red flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => refetch()}
+                  aria-label="Retry loading boards."
+                  title="Retry"
+                  className="text-medium-gray hover:text-main-purple cursor-pointer"
+                >
+                  <RefreshCw size={18} aria-hidden="true" />
+                </button>
+                Loading failed
+              </div>
+            </div>
+          </li>
+        )}
+        {hasNoBoards && (
+          <li className="text-medium-gray text-heading-m flex w-full gap-3 rounded-r-full px-6 py-3.5 font-bold">
+            <FolderOpenDot size={18} aria-hidden="true" />
+            No boards found
+          </li>
+        )}
         {hasBoards &&
           data.map(({ id, name }) => {
             const isSelected = id === selectedBoardId;
