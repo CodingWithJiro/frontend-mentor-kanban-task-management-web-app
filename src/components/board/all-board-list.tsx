@@ -1,24 +1,32 @@
-import { useState } from 'react';
-
-const MOCK_BOARDS_DATA: { id: number; name: string }[] = [
-  { id: 1, name: 'Platform Launch' },
-  { id: 2, name: 'Marketing Plan' },
-  { id: 3, name: 'Roadmap' },
-];
+import useBoards from '@/hooks/use-boards';
+import { useBoardStore } from '@/stores/board.store';
+import { useEffect } from 'react';
 
 export default function AllBoardList() {
-  const [selectedBoardId, setSelectedBoardId] = useState(1);
+  const { data, isLoading, isError, error } = useBoards();
+  const selectedBoardId = useBoardStore((state) => state.selectedBoardId);
+  const setSelectedBoardId = useBoardStore((state) => state.setSelectedBoardId);
+
+  useEffect(() => {
+    if (!data?.length) return;
+    const selectedBoardExists = data.some(({ id }) => id === selectedBoardId);
+    if (!selectedBoardExists) setSelectedBoardId(data[0].id);
+  }, [data, selectedBoardId, setSelectedBoardId]);
 
   const handleClick = (id: number) => {
     setSelectedBoardId(id);
   };
 
+  if (isLoading) return <p>Loading boards...</p>;
+  if (isError) return <p>{error.message}</p>;
+  if (!data) return null;
+  if (data.length === 0) return <p>No boards found.</p>;
   return (
     <>
-      <h2 className="text-heading-s text-medium-gray tracking-heading-s mb-5 font-bold uppercase">{`All Boards (${MOCK_BOARDS_DATA.length})`}</h2>
+      <h2 className="text-heading-s text-medium-gray tracking-heading-s mb-5 font-bold uppercase">{`All Boards (${data.length ?? 0})`}</h2>
 
       <ul className="custom-scrollbar -ml-6 flex max-h-80 flex-col overflow-y-auto">
-        {MOCK_BOARDS_DATA.map(({ id, name }) => {
+        {data.map(({ id, name }) => {
           const isSelected = id === selectedBoardId;
 
           return (
