@@ -1,5 +1,7 @@
 import { logoutAccount } from '@/services/auth.service';
 import { useAuthStore } from '@/stores/auth.store';
+import { useBoardStore } from '@/stores/board.store';
+import { useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
@@ -10,6 +12,8 @@ export default function useLogoutButton() {
   const updateAuth = useAuthStore((state) => state.updateAuth);
   const confirmDialogRef = useRef<HTMLDialogElement>(null);
   const router = useRouter();
+  const queryClient = useQueryClient();
+  const setSelectedBoardId = useBoardStore((state) => state.setSelectedBoardId);
 
   useEffect(() => {
     const dialog = confirmDialogRef.current;
@@ -35,6 +39,10 @@ export default function useLogoutButton() {
     try {
       await logoutAccount();
       updateAuth(null, null);
+      queryClient.removeQueries({
+        queryKey: ['boards'],
+      });
+      setSelectedBoardId(null);
       setIsOpen(false);
       router.push('/');
     } catch {
