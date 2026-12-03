@@ -1,9 +1,10 @@
 import type { ChangeEvent, FocusEvent, SubmitEvent } from 'react';
 import { useRef, useState } from 'react';
+import { Board } from '@/types/board.type';
 
-export default function useEditableBoardName() {
-  const [boardName, setBoardName] = useState('Platform Launch');
-  const [originalBoardName, setOriginalBoardName] = useState('Platform Launch');
+export default function useEditableBoardName(board: Board) {
+  const [boardName, setBoardName] = useState(board?.name ?? '');
+  const [originalBoardName, setOriginalBoardName] = useState(board?.name ?? '');
   const [isEditingBoardName, setIsEditingBoardName] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
