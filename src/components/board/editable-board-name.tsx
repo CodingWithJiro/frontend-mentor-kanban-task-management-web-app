@@ -1,7 +1,12 @@
 'use client';
 import useEditableBoardName from '@/hooks/use-editable-board-name';
+import { Board } from '@/types/board.type';
 
-export default function EditableBoardName() {
+interface EditableBoardNameProps {
+  board: Board;
+}
+
+export default function EditableBoardName({ board }: EditableBoardNameProps) {
   const {
     isEditingBoardName,
     inputRef,
@@ -11,7 +16,7 @@ export default function EditableBoardName() {
     handleBoardNameClick,
     handleBoardNameFocus,
     handleBoardNameSubmit,
-  } = useEditableBoardName();
+  } = useEditableBoardName(board);
 
   return (
     <>
@@ -46,7 +51,7 @@ export default function EditableBoardName() {
             className="text-heading-l xs:max-w-45 max-w-30 truncate font-bold transition-colors"
             title={boardName}
           >
-            {boardName}
+            {boardName ? boardName : 'Create your board'}
           </h2>
         </button>
       )}
