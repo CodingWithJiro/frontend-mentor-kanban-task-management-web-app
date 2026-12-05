@@ -2,9 +2,9 @@ import type { ChangeEvent, FocusEvent, SubmitEvent } from 'react';
 import { useRef, useState } from 'react';
 import { Board } from '@/types/board.type';
 
-export default function useEditableBoardName(board: Board) {
-  const [boardName, setBoardName] = useState(board?.name ?? '');
-  const [originalBoardName, setOriginalBoardName] = useState(board?.name ?? '');
+export default function useEditableBoardName(board?: Board) {
+  const [boardName, setBoardName] = useState('');
+  const [originalBoardName, setOriginalBoardName] = useState('');
   const [isEditingBoardName, setIsEditingBoardName] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -14,7 +14,9 @@ export default function useEditableBoardName(board: Board) {
     setIsEditingBoardName(false);
   };
   const handleBoardNameClick = () => {
-    setOriginalBoardName(boardName);
+    const currentName = board?.name ?? '';
+    setBoardName(currentName);
+    setOriginalBoardName(currentName);
     setIsEditingBoardName(true);
   };
   const handleBoardNameChange = (e: ChangeEvent<HTMLInputElement>) => {
