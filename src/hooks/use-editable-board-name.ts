@@ -1,16 +1,25 @@
 import type { ChangeEvent, FocusEvent, SubmitEvent } from 'react';
+import useBoards from './use-boards';
 import { useRef, useState } from 'react';
-import { Board } from '@/types/board.type';
+import { useBoardStore } from '@/stores/board.store';
 
-export default function useEditableBoardName(board?: Board) {
+export default function useEditableBoardName() {
+  const { data } = useBoards();
+  const selectedBoardId = useBoardStore((state) => state.selectedBoardId);
+  const board = data?.find(({ id }) => id === selectedBoardId);
   const [boardName, setBoardName] = useState('');
   const [originalBoardName, setOriginalBoardName] = useState('');
   const [isEditingBoardName, setIsEditingBoardName] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const finishEditing = () => {
-    const isEmptyBoardName = !boardName.trim();
-    if (isEmptyBoardName) setBoardName(originalBoardName);
+    const trimmedBoardName = boardName.trim();
+    const isEmptyBoardName = !trimmedBoardName;
+    if (isEmptyBoardName) {
+      setBoardName(originalBoardName);
+    } else {
+      setBoardName(trimmedBoardName);
+    }
     setIsEditingBoardName(false);
   };
   const handleBoardNameClick = () => {

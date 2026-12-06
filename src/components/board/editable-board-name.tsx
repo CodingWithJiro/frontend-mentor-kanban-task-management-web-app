@@ -1,12 +1,8 @@
 'use client';
+
 import useEditableBoardName from '@/hooks/use-editable-board-name';
-import { Board } from '@/types/board.type';
 
-interface EditableBoardNameProps {
-  board?: Board;
-}
-
-export default function EditableBoardName({ board }: EditableBoardNameProps) {
+export default function EditableBoardName() {
   const {
     isEditingBoardName,
     inputRef,
@@ -16,7 +12,7 @@ export default function EditableBoardName({ board }: EditableBoardNameProps) {
     handleBoardNameClick,
     handleBoardNameFocus,
     handleBoardNameSubmit,
-  } = useEditableBoardName(board);
+  } = useEditableBoardName();
 
   return (
     <>
@@ -45,13 +41,13 @@ export default function EditableBoardName({ board }: EditableBoardNameProps) {
           type="button"
           className="focus-visible:outline-main-purple cursor-pointer outline-transparent transition-colors focus-visible:outline-offset-4"
           onClick={handleBoardNameClick}
-          aria-label={`Edit board name: ${board?.name ?? ''}`}
+          aria-label={`Edit board name: ${boardName ?? 'Create new board'}`}
         >
           <h2
             className="text-heading-l xs:max-w-45 max-w-30 truncate font-bold transition-colors"
             title={boardName}
           >
-            {board?.name ?? 'Create new board'}
+            {boardName ?? 'Create new board'}
           </h2>
         </button>
       )}
