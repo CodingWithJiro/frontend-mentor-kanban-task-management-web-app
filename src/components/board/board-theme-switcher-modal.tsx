@@ -30,7 +30,7 @@ export default function BoardThemeSwitcherModal({
       <section className="mb-4 px-2">
         <AllBoardList />
         <div className="-ml-6 flex flex-col">
-          <CreateNewBoardButton />
+          <CreateNewBoardButton onClick={onClose} />
         </div>
         <hr className="bg-medium-gray/30 mx-auto mt-2 mb-3.5 h-px border-0" />
         <div className="-ml-6 flex flex-col">
