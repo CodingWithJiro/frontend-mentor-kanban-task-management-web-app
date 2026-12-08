@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import BoardThemeSwitcherModal from './board-theme-switcher-modal';
 import MobileModalBackdrop from '../ui/mobile-modal-backdrop';
+import ModalPortal from '../ui/modal-portal';
 import useBoardThemeSwitcherButton from '@/hooks/use-board-theme-switcher-button';
 
 export default function BoardThemeSwitcherButton() {
@@ -32,10 +33,12 @@ export default function BoardThemeSwitcherButton() {
         />
       </button>
 
-      <BoardThemeSwitcherModal
-        onClose={handleCloseModal}
-        dialogRef={dialogRef}
-      />
+      <ModalPortal>
+        <BoardThemeSwitcherModal
+          onClose={handleCloseModal}
+          dialogRef={dialogRef}
+        />
+      </ModalPortal>
     </>
   );
 }
