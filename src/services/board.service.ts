@@ -31,3 +31,15 @@ export async function updateBoard(
   const board = data.board;
   return board;
 }
+
+export async function createBoard(boardName: string): Promise<Board> {
+  const response = await apiFetch('/api/boards', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: boardName }),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.message || 'Something went wrong.');
+  const board = data.board;
+  return board;
+}
