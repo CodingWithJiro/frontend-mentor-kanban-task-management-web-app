@@ -4,14 +4,16 @@ import type {
   SubmitEvent,
   KeyboardEvent,
 } from 'react';
-import useBoards from './use-boards';
-import useUpdateBoard from './use-update-board';
 import { useRef, useState } from 'react';
 import { useBoardStore } from '@/stores/board.store';
+import useBoards from './use-boards';
+import useUpdateBoard from './use-update-board';
+import useCreateBoard from './use-create-board';
 
 export default function useEditableBoardName() {
   const { data } = useBoards();
   const { mutate } = useUpdateBoard();
+  const { mutate: mutateCreateBoard } = useCreateBoard();
   const selectedBoardId = useBoardStore((state) => state.selectedBoardId);
   const [boardName, setBoardName] = useState('');
   const [isEditingBoardName, setIsEditingBoardName] = useState(false);
@@ -24,9 +26,21 @@ export default function useEditableBoardName() {
   const finishEditing = () => {
     const trimmedBoardName = boardName.trim();
     const isEmptyBoardName = !trimmedBoardName;
+    if (isEmptyBoardName) {
+      setIsEditingBoardName(false);
+      return;
+    }
+    if (hasNoBoards) {
+      mutateCreateBoard(trimmedBoardName, {
+        onSuccess: () => {
+          setIsEditingBoardName(false);
+        },
+      });
+      return;
+    }
     const isInvalidBoard = !board;
-    const isInvalidBoardId = selectedBoardId === null;
-    if (isEmptyBoardName || isInvalidBoard || isInvalidBoardId) {
+    const isInvalidSelectedBoardId = selectedBoardId === null;
+    if (isInvalidBoard || isInvalidSelectedBoardId) {
       setIsEditingBoardName(false);
       return;
     }
