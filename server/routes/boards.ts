@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { authenticate } from '../middlewares/authenticate.ts';
 import { validateRequest } from '../middlewares/validate-request.ts';
 import { validateParameterIds } from '../middlewares/validate-parameter.ts';
-import { createBoardSchema } from '../schemas/create-board.schema.ts';
+import { createBoardSchema } from '../../shared/schemas/create-board.schema.ts';
 import { updateBoardSchema } from '../schemas/update-board.schema.ts';
 import {
   getBoards,
