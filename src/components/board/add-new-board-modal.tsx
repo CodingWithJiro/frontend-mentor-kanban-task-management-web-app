@@ -1,6 +1,8 @@
-import { ChangeEvent, Ref, useState } from 'react';
+import { ChangeEvent, Ref, SubmitEvent, useState } from 'react';
+import { createBoardSchema } from '../../../shared/schemas/create-board.schema';
 import CloseButton from '../ui/close-button';
 import useCreateBoard from '@/hooks/use-create-board';
+import { useBoardStore } from '@/stores/board.store';
 
 interface AddNewBoardModalProps {
   dialogRef: Ref<HTMLDialogElement | null>;
@@ -11,11 +13,30 @@ export default function AddNewBoardModal({
   dialogRef,
   handleCloseAddNewBoardModal,
 }: AddNewBoardModalProps) {
-  const { mutate } = useCreateBoard();
+  const { mutate, isPending } = useCreateBoard();
   const [boardName, setBoardName] = useState('');
+  const [boardNameError, setBoardNameError] = useState('');
+  const setSelectedBoardId = useBoardStore((state) => state.setSelectedBoardId);
 
-  const handleCreateNewBoardClick = () => {};
+  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const validationResult = createBoardSchema.safeParse({ name: boardName });
+    if (!validationResult.success) {
+      const errorMessage = validationResult.error.issues[0].message;
+      setBoardNameError(errorMessage);
+      return;
+    }
+    mutate(validationResult.data.name, {
+      onSuccess: (newBoard) => {
+        setBoardName('');
+        setBoardNameError('');
+        setSelectedBoardId(newBoard.id);
+        handleCloseAddNewBoardModal();
+      },
+    });
+  };
   const handleBoardNameChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setBoardNameError('');
     setBoardName(e.target.value);
   };
 
@@ -27,18 +48,26 @@ export default function AddNewBoardModal({
     >
       <CloseButton onClick={handleCloseAddNewBoardModal} />
       <h2 className="text-heading-l mb-6 font-bold">Add New Board</h2>
-      <form className="flex flex-col">
+      <form className="flex flex-col" onSubmit={handleSubmit} noValidate>
         <label htmlFor="name" className="text-heading-s mb-2 font-bold">
           Board Name
         </label>
-        <input
-          className="border-medium-gray/25 placeholder:text-body-l text-body-l mb-6 rounded-sm border px-4 py-2 font-medium placeholder:font-medium placeholder:text-white/25"
-          onChange={handleBoardNameChange}
-          value={boardName}
-          type="text"
-          id="name"
-          placeholder="e.g. Web Design"
-        />
+        <div className="relative mb-6">
+          <input
+            className={`placeholder:text-body-l text-body-l placeholder:text-foreground/25 w-full rounded-sm px-4 py-2 font-medium outline-transparent transition-colors outline-none placeholder:font-medium ${boardNameError ? 'border-red hover:border-red focus-visible:border-red border' : 'border-medium-gray/25 hover:border-main-purple focus-visible:border-main-purple border'}`}
+            onChange={handleBoardNameChange}
+            value={boardName}
+            type="text"
+            id="name"
+            placeholder="e.g. Web Design"
+            required
+          />
+          {boardNameError && (
+            <p className="text-red absolute -bottom-4.5 left-0 text-[0.70rem] font-medium">
+              {boardNameError}
+            </p>
+          )}
+        </div>
         <fieldset className="mb-6">
           <legend className="text-heading-s mb-2 font-bold">
             Board Columns
@@ -89,18 +118,19 @@ export default function AddNewBoardModal({
           </ul>
 
           <button
-            className="bg-background-button-secondary text-main-purple text-body-l w-full cursor-pointer rounded-[20px] p-2 font-bold"
+            className="bg-background-button-secondary hover:bg-background-button-secondary-hover text-main-purple text-body-l w-full cursor-pointer rounded-[20px] p-2 font-bold transition-colors"
             type="button"
+            disabled={isPending}
           >
             + Add New Column
           </button>
         </fieldset>
         <button
-          className="bg-main-purple text-body-l w-full cursor-pointer rounded-[20px] p-2 font-bold"
-          onClick={handleCreateNewBoardClick}
-          type="button"
+          className="bg-main-purple hover:bg-main-purple-hover text-body-l w-full cursor-pointer rounded-[20px] p-2 font-bold text-white transition-colors"
+          type="submit"
+          disabled={isPending}
         >
-          Create New Board
+          {isPending ? 'Creating Board...' : 'Create New Board'}
         </button>
       </form>
     </dialog>
