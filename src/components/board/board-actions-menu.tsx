@@ -1,6 +1,12 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 
-export default function BoardActionsMenu() {
+interface BoardActionsMenuProps {
+  handleOpenEditModal: () => void;
+}
+
+export default function BoardActionsMenu({
+  handleOpenEditModal,
+}: BoardActionsMenuProps) {
   return (
     <DropdownMenu.Portal>
       <DropdownMenu.Content
@@ -8,7 +14,10 @@ export default function BoardActionsMenu() {
         align="end"
         sideOffset={8}
       >
-        <DropdownMenu.Item className="text-body-l text-medium-gray focus-visible:outline-main-purple focus-visible:text-main-purple hover:text-main-purple flex cursor-pointer flex-row items-center justify-start gap-2 rounded-full font-medium outline-offset-8 outline-transparent transition-colors focus-visible:outline-2">
+        <DropdownMenu.Item
+          className="text-body-l text-medium-gray focus-visible:outline-main-purple focus-visible:text-main-purple hover:text-main-purple flex cursor-pointer flex-row items-center justify-start gap-2 rounded-full font-medium outline-offset-8 outline-transparent transition-colors focus-visible:outline-2"
+          onClick={handleOpenEditModal}
+        >
           <svg
             width="16"
             height="16"
