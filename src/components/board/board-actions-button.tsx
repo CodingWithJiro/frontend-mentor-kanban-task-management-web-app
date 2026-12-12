@@ -1,6 +1,9 @@
-export default function BoardActionsButton() {
+import type { ComponentProps } from 'react';
+
+export default function BoardActionsButton(props: ComponentProps<'button'>) {
   return (
     <button
+      {...props}
       className="text-medium-gray hover:text-main-purple colors focus-visible:outline-main-purple cursor-pointer rounded-full outline-offset-4 transition focus-visible:outline-2"
       type="button"
       aria-label="Open to edit or delete current board."
