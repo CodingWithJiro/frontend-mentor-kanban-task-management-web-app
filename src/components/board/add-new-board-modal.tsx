@@ -1,8 +1,8 @@
-import { ChangeEvent, Ref, SubmitEvent, useState } from 'react';
-import { createBoardSchema } from '../../../shared/schemas/create-board.schema';
+'use client';
+
+import type { Ref } from 'react';
 import CloseButton from '../ui/close-button';
-import useCreateBoard from '@/hooks/use-create-board';
-import { useBoardStore } from '@/stores/board.store';
+import useAddNewBoardModal from '@/hooks/use-add-new-board-modal';
 
 interface AddNewBoardModalProps {
   dialogRef: Ref<HTMLDialogElement | null>;
@@ -13,37 +13,14 @@ export default function AddNewBoardModal({
   dialogRef,
   handleCloseAddNewBoardModal,
 }: AddNewBoardModalProps) {
-  const { mutate, isPending } = useCreateBoard();
-  const [boardName, setBoardName] = useState('');
-  const [boardNameError, setBoardNameError] = useState('');
-  const setSelectedBoardId = useBoardStore((state) => state.setSelectedBoardId);
-
-  const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const validationResult = createBoardSchema.safeParse({ name: boardName });
-    if (!validationResult.success) {
-      const errorMessage = validationResult.error.issues[0].message;
-      setBoardNameError(errorMessage);
-      return;
-    }
-    mutate(validationResult.data.name, {
-      onSuccess: (newBoard) => {
-        setBoardName('');
-        setBoardNameError('');
-        setSelectedBoardId(newBoard.id);
-        handleCloseAddNewBoardModal();
-      },
-    });
-  };
-  const handleBoardNameChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setBoardNameError('');
-    setBoardName(e.target.value);
-  };
-  const handleClose = () => {
-    setBoardName('');
-    setBoardNameError('');
-    handleCloseAddNewBoardModal();
-  };
+  const {
+    boardName,
+    boardNameError,
+    isPending,
+    handleBoardNameChange,
+    handleSubmit,
+    handleClose,
+  } = useAddNewBoardModal(handleCloseAddNewBoardModal);
 
   return (
     <dialog
