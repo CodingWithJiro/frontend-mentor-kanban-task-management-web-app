@@ -73,7 +73,7 @@ export default function BoardModal({
                 className="border-medium-gray/25 text-body-l hover:border-main-purple focus-visible:border-main-purple placeholder:text-body-l placeholder:text-foreground/25 w-full rounded-sm border px-4 py-2 font-medium outline-none placeholder:font-medium"
                 type="text"
                 aria-label="Todo"
-                placeholder="Add task here"
+                placeholder="Add column here"
               />
               <button
                 type="button"
@@ -97,7 +97,7 @@ export default function BoardModal({
                 className="border-medium-gray/25 text-body-l hover:border-main-purple focus-visible:border-main-purple placeholder:text-body-l placeholder:text-foreground/25 w-full rounded-sm border px-4 py-2 font-medium outline-none placeholder:font-medium"
                 type="text"
                 aria-label="Doing"
-                placeholder="Add task here"
+                placeholder="Add column here"
               />
               <button
                 type="button"
