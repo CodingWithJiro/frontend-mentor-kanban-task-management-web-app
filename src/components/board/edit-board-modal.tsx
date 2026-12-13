@@ -1,5 +1,5 @@
 import { Ref } from 'react';
-import CloseButton from '../ui/close-button';
+import BoardModal from './board-modal';
 
 interface EditBoardModalProps {
   dialogRef: Ref<HTMLDialogElement | null>;
@@ -11,9 +11,17 @@ export default function EditBoardModal({
   handleCloseEditBoardModal,
 }: EditBoardModalProps) {
   return (
-    <dialog ref={dialogRef} closedby="none">
-      <CloseButton onClick={handleCloseEditBoardModal} />
-      EDIT BOARD MODAL HERE
-    </dialog>
+    <BoardModal
+      dialogRef={dialogRef}
+      handleBoardNameChange={() => {}}
+      handleClose={handleCloseEditBoardModal}
+      handleSubmit={() => {}}
+      boardName={''}
+      boardNameError={''}
+      isPending={false}
+      modalTitle="Edit Board"
+      actionName="Save Changes"
+      pendingActionName="Saving Changes..."
+    />
   );
 }
