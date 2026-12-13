@@ -14,24 +14,26 @@ export default function BoardActions() {
   const editDialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (!selectedAction) return;
+    const editDialog = editDialogRef.current;
+    if (!editDialog) return;
+    // const deleteDialog = deleteDialogRef.current;
+    // if (!deleteDialog) return;
     if (selectedAction === 'EDIT') {
-      const editDialog = editDialogRef.current;
-      if (!editDialog) return;
-      if (!editDialog.open) {
-        editDialog.showModal();
-      } else {
-        editDialog.close();
-      }
+      editDialog.showModal();
+    } else if (selectedAction === 'DELETE') {
+      // deleteDialog.showModal();
+    } else {
+      editDialog.close();
+      // deleteDialog.close();
     }
   }, [selectedAction]);
 
   const handleOpenEditModal = () => {
     setSelectedAction('EDIT');
   };
-  const handleOpenDeleteModal = () => {
-    setSelectedAction('DELETE');
-  };
+  // const handleOpenDeleteModal = () => {
+  //   setSelectedAction('DELETE');
+  // };
   const handleCloseModal = () => {
     setSelectedAction(null);
   };
