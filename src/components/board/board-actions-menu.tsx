@@ -2,10 +2,12 @@ import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 
 interface BoardActionsMenuProps {
   handleOpenEditModal: () => void;
+  handleOpenDeleteModal: () => void;
 }
 
 export default function BoardActionsMenu({
   handleOpenEditModal,
+  handleOpenDeleteModal,
 }: BoardActionsMenuProps) {
   return (
     <DropdownMenu.Portal>
@@ -37,7 +39,10 @@ export default function BoardActionsMenu({
           <span>Edit Board</span>
         </DropdownMenu.Item>
 
-        <DropdownMenu.Item className="text-body-l text-red focus-visible:outline-red flex cursor-pointer flex-row items-center justify-start gap-2 rounded-full font-medium outline-offset-8 outline-transparent transition-colors focus-visible:outline-2">
+        <DropdownMenu.Item
+          className="text-body-l text-red focus-visible:outline-red flex cursor-pointer flex-row items-center justify-start gap-2 rounded-full font-medium outline-offset-8 outline-transparent transition-colors focus-visible:outline-2"
+          onClick={handleOpenDeleteModal}
+        >
           <svg
             width="16"
             height="16"

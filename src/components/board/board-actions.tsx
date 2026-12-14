@@ -7,8 +7,9 @@ import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import BoardActionsButton from './board-actions-button';
 import AddTaskButtonMobile from '../task/add-task-button-mobile';
 import BoardActionsMenu from './board-actions-menu';
-import EditBoardModal from './edit-board-modal';
 import ModalPortal from '../ui/modal-portal';
+import EditBoardModal from './edit-board-modal';
+import DeleteBoardModal from './delete-board-modal';
 import useBoards from '@/hooks/use-boards';
 
 export default function BoardActions() {
@@ -17,19 +18,30 @@ export default function BoardActions() {
   const selectedBoardId = useBoardStore((state) => state.selectedBoardId);
   const selectedBoard = boards?.find(({ id }) => id === selectedBoardId);
   const editDialogRef = useRef<HTMLDialogElement>(null);
+  const deleteDialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const editDialog = editDialogRef.current;
-    if (!editDialog) return;
-    if (selectedAction === 'EDIT') {
-      editDialog.showModal();
-    } else {
-      editDialog.close();
+    switch (selectedAction) {
+      case 'EDIT': {
+        editDialogRef.current?.showModal();
+        break;
+      }
+      case 'DELETE': {
+        deleteDialogRef.current?.showModal();
+        break;
+      }
+      default: {
+        editDialogRef.current?.close();
+        deleteDialogRef.current?.close();
+      }
     }
   }, [selectedAction]);
 
   const handleOpenEditModal = () => {
     setSelectedAction('EDIT');
+  };
+  const handleOpenDeleteModal = () => {
+    setSelectedAction('DELETE');
   };
   const handleCloseModal = () => {
     setSelectedAction(null);
@@ -42,7 +54,10 @@ export default function BoardActions() {
         <DropdownMenu.Trigger asChild>
           <BoardActionsButton />
         </DropdownMenu.Trigger>
-        <BoardActionsMenu handleOpenEditModal={handleOpenEditModal} />
+        <BoardActionsMenu
+          handleOpenEditModal={handleOpenEditModal}
+          handleOpenDeleteModal={handleOpenDeleteModal}
+        />
       </DropdownMenu.Root>
       {selectedBoard && (
         <ModalPortal>
@@ -50,6 +65,16 @@ export default function BoardActions() {
             key={selectedBoard.id}
             handleCloseEditBoardModal={handleCloseModal}
             dialogRef={editDialogRef}
+            selectedBoard={selectedBoard}
+          />
+        </ModalPortal>
+      )}
+      {selectedBoard && (
+        <ModalPortal>
+          <DeleteBoardModal
+            key={selectedBoard.id}
+            handleCloseDeleteBoardModal={handleCloseModal}
+            dialogRef={deleteDialogRef}
             selectedBoard={selectedBoard}
           />
         </ModalPortal>
