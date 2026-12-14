@@ -15,7 +15,7 @@ export default function ModalPortal({ children }: ModalPortalProps) {
   };
   return (
     <>
-      <div ref={setPortalContainer} />
+      <div ref={setPortalContainer} className="fixed" aria-hidden="true" />
       {container && createPortal(children, container)}
     </>
   );
