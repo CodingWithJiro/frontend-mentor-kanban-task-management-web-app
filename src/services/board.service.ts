@@ -43,3 +43,13 @@ export async function createBoard(boardName: string): Promise<Board> {
   const board = data.board;
   return board;
 }
+
+export async function deleteBoard(boardId: number): Promise<string> {
+  const response = await apiFetch(`/api/boards/${boardId}`, {
+    method: 'DELETE',
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.message || 'Something went wrong.');
+  const message = data.message;
+  return message;
+}
