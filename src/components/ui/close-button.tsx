@@ -10,7 +10,7 @@ export default function CloseButton({ onClick, isPending }: CloseButtonProps) {
       onClick={onClick}
       disabled={isPending}
       aria-label="Close dialog"
-      className="text-medium-gray focus-visible:outline-main-purple focus-visible:text-main-purple hover:text-main-purple absolute top-0 right-0 scale-75 cursor-pointer rounded-full p-4 outline-transparent transition-colors focus-visible:outline-2"
+      className="disabled:focus-visible:text-medium-gray disabled:hover:text-medium-gray focus-visible:outline-main-purple focus-visible:text-main-purple hover:text-main-purple text-medium-gray absolute top-0 right-0 scale-75 cursor-pointer rounded-full p-4 outline-transparent transition-colors focus-visible:outline-2 disabled:cursor-not-allowed disabled:focus-visible:outline-transparent"
     >
       <svg
         width="15"
