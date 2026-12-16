@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import BoardThemeSwitcherModal from './board-theme-switcher-modal';
-import MobileModalBackdrop from '../ui/mobile-modal-backdrop';
 import ModalPortal from '../ui/modal-portal';
 import useBoardThemeSwitcherButton from '@/hooks/use-board-theme-switcher-button';
 
@@ -12,8 +11,6 @@ export default function BoardThemeSwitcherButton() {
 
   return (
     <>
-      {isOpen && <MobileModalBackdrop />}
-
       <button
         className="hover:bg-background-mobile-dropdown focus-visible:outline-main-purple cursor-pointer rounded-full px-2 py-2.5 outline-transparent transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4"
         type="button"

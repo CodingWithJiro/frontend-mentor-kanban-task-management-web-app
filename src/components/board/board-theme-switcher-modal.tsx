@@ -22,7 +22,7 @@ export default function BoardThemeSwitcherModal({
 
   return (
     <dialog
-      className="bg-background-modal fixed top-20 left-1/2 w-66 -translate-x-1/2 rounded-lg p-4 transition-colors backdrop:bg-transparent"
+      className="bg-background-modal fixed top-20 left-1/2 w-66 -translate-x-1/2 rounded-lg p-4 transition-colors backdrop:bg-black/50"
       ref={dialogRef}
       closedby="none"
     >
