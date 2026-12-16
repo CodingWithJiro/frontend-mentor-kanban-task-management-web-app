@@ -6,5 +6,3 @@ export interface Board {
   createdAt: Date;
   updateAt: Date;
 }
-
-export type Actions = 'EDIT' | 'DELETE' | null;
