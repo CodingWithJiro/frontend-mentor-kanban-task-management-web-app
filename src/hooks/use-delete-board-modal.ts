@@ -5,7 +5,7 @@ export default function useDeleteBoardModal(
   selectedBoardId: number,
   handleCloseDeleteBoardModal: () => void,
 ) {
-  const { mutate, isPending } = useDeleteBoard();
+  const { mutate, isPending, error } = useDeleteBoard();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -25,5 +25,5 @@ export default function useDeleteBoardModal(
     });
   };
 
-  return { handleDelete, isPending, dialogRef };
+  return { handleDelete, isPending, dialogRef, error };
 }
