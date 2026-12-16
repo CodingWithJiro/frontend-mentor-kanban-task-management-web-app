@@ -28,12 +28,16 @@ export default function BoardModal({
 }: BoardModalProps) {
   return (
     <dialog
-      className="bg-background-modal fixed top-1/2 left-1/2 w-[calc(100%-2rem)] max-w-120 -translate-x-1/2 -translate-y-1/2 rounded-md p-6 transition-colors backdrop:bg-black/50 md:p-8"
       ref={dialogRef}
+      aria-labelledby="board-modal-title"
+      aria-busy={isPending}
       closedby="none"
+      className="bg-background-modal fixed top-1/2 left-1/2 w-[calc(100%-2rem)] max-w-120 -translate-x-1/2 -translate-y-1/2 rounded-md p-6 transition-colors backdrop:bg-black/50 md:p-8"
     >
-      <CloseButton onClick={handleClose} />
-      <h2 className="text-heading-l mb-6 font-bold">{modalTitle}</h2>
+      <CloseButton onClick={handleClose} isPending={isPending} />
+      <h2 id="board-modal-title" className="text-heading-l mb-6 font-bold">
+        {modalTitle}
+      </h2>
       <form className="flex flex-col" onSubmit={handleSubmit} noValidate>
         <label
           htmlFor="board-name"
@@ -56,6 +60,8 @@ export default function BoardModal({
           {boardNameError && (
             <p
               id="board-name-error"
+              role="alert"
+              aria-atomic="true"
               className="text-red absolute -bottom-4.5 left-0 text-[0.70rem] font-medium"
             >
               {boardNameError}
@@ -77,12 +83,14 @@ export default function BoardModal({
               />
               <button
                 type="button"
+                aria-label="Remove column"
                 className="text-medium-gray hover:text-red focus-visible:text-red cursor-pointer transition-colors outline-none"
               >
                 <svg
                   width="14.85"
                   height="14.85"
                   xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
                 >
                   <g fill="currentColor" fillRule="evenodd">
                     <path d="m12.728 0 2.122 2.122L2.122 14.85 0 12.728z" />
@@ -101,12 +109,14 @@ export default function BoardModal({
               />
               <button
                 type="button"
+                aria-label="Remove column"
                 className="text-medium-gray hover:text-red focus-visible:text-red cursor-pointer transition-colors outline-none"
               >
                 <svg
                   width="14.85"
                   height="14.85"
                   xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
                 >
                   <g fill="currentColor" fillRule="evenodd">
                     <path d="m12.728 0 2.122 2.122L2.122 14.85 0 12.728z" />
@@ -126,10 +136,10 @@ export default function BoardModal({
           </button>
         </fieldset>
         <button
-          className={` ${isPending ? 'bg-medium-gray hover:bg-medium-gray cursor-not-allowed' : 'bg-main-purple hover:bg-main-purple-hover cursor-pointer'} text-body-l focus-visible:outline-main-purple w-full rounded-[20px] p-2 font-bold text-white outline-offset-4 outline-transparent transition-colors`}
           type="submit"
           disabled={isPending}
           aria-busy={isPending}
+          className={` ${isPending ? 'bg-medium-gray hover:bg-medium-gray cursor-not-allowed' : 'bg-main-purple hover:bg-main-purple-hover cursor-pointer'} text-body-l focus-visible:outline-main-purple w-full rounded-[20px] p-2 font-bold text-white outline-offset-4 outline-transparent transition-colors`}
         >
           {isPending ? pendingActionName : actionName}
         </button>
