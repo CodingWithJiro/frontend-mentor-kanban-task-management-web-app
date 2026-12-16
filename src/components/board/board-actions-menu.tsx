@@ -1,33 +1,18 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import { useBoardStore } from '@/stores/board.store';
-import { useState } from 'react';
-import { Board } from '@/types/board.type';
-import useBoards from '@/hooks/use-boards';
 import ModalPortal from '../ui/modal-portal';
 import EditBoardModal from './edit-board-modal';
 import DeleteBoardModal from './delete-board-modal';
+import useBoardActionsMenu from '@/hooks/use-board-actions-menu';
 
 export default function BoardActionsMenu() {
-  const { data: boards } = useBoards();
-  const selectedBoardId = useBoardStore((state) => state.selectedBoardId);
-  const selectedBoard = boards?.find(({ id }) => id === selectedBoardId);
-  const [boardToDelete, setBoardToDelete] = useState<Board | null>(null);
-  const [boardToEdit, setBoardToEdit] = useState<Board | null>(null);
-
-  const handleOpenEditBoardModal = () => {
-    if (!selectedBoard) return;
-    setBoardToEdit(selectedBoard);
-  };
-  const handleCloseEditBoardModal = () => {
-    setBoardToEdit(null);
-  };
-  const handlelOpenDeleteBoardModal = () => {
-    if (!selectedBoard) return;
-    setBoardToDelete(selectedBoard);
-  };
-  const handlelCloseDeleteBoardModal = () => {
-    setBoardToDelete(null);
-  };
+  const {
+    handleOpenEditBoardModal,
+    handleOpenDeleteBoardModal,
+    handleCloseEditBoardModal,
+    handleCloseDeleteBoardModal,
+    boardToEdit,
+    boardToDelete,
+  } = useBoardActionsMenu();
 
   return (
     <>
@@ -59,10 +44,9 @@ export default function BoardActionsMenu() {
             </svg>
             <span>Edit Board</span>
           </DropdownMenu.Item>
-
           <DropdownMenu.Item
             className="text-body-l text-red focus-visible:outline-red flex cursor-pointer flex-row items-center justify-start gap-2 rounded-full font-medium outline-offset-8 outline-transparent transition-colors focus-visible:outline-2"
-            onClick={handlelOpenDeleteBoardModal}
+            onClick={handleOpenDeleteBoardModal}
           >
             <svg
               width="16"
@@ -97,7 +81,7 @@ export default function BoardActionsMenu() {
         <ModalPortal>
           <DeleteBoardModal
             key={boardToDelete.id}
-            handleCloseDeleteBoardModal={handlelCloseDeleteBoardModal}
+            handleCloseDeleteBoardModal={handleCloseDeleteBoardModal}
             selectedBoard={boardToDelete}
           />
         </ModalPortal>
