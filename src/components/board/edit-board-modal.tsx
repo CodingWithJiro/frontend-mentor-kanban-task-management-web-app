@@ -1,16 +1,13 @@
-import { Ref } from 'react';
 import { Board } from '@/types/board.type';
 import BoardModal from './board-modal';
 import useEditBoardModal from '@/hooks/use-edit-board-modal';
 
 interface EditBoardModalProps {
-  dialogRef: Ref<HTMLDialogElement | null>;
   handleCloseEditBoardModal: () => void;
   selectedBoard: Board;
 }
 
 export default function EditBoardModal({
-  dialogRef,
   handleCloseEditBoardModal,
   selectedBoard,
 }: EditBoardModalProps) {
@@ -21,6 +18,7 @@ export default function EditBoardModal({
     boardName,
     boardNameError,
     isPending,
+    dialogRef,
   } = useEditBoardModal(handleCloseEditBoardModal, selectedBoard);
 
   return (
