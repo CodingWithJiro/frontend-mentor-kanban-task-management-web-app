@@ -1,17 +1,20 @@
+import useDeleteBoardModal from '@/hooks/use-delete-board-modal';
 import { Board } from '@/types/board.type';
-import { Ref } from 'react';
 
 interface DeleteBoardModalProps {
   handleCloseDeleteBoardModal: () => void;
-  dialogRef: Ref<HTMLDialogElement | null>;
   selectedBoard: Board;
 }
 
 export default function DeleteBoardModal({
   handleCloseDeleteBoardModal,
-  dialogRef,
   selectedBoard,
 }: DeleteBoardModalProps) {
+  const { handleDelete, isPending, dialogRef } = useDeleteBoardModal(
+    selectedBoard.id,
+    handleCloseDeleteBoardModal,
+  );
+
   return (
     <dialog
       ref={dialogRef}
@@ -27,14 +30,20 @@ export default function DeleteBoardModal({
       <div className="flex flex-col gap-4 md:flex-row">
         <button
           type="button"
-          className="bg-red text-body-l hover:bg-red-hover focus-visible:outline-red w-full cursor-pointer rounded-[20px] px-4 py-2 font-bold text-white outline-offset-4 outline-transparent transition-colors focus-visible:outline-2"
+          onClick={handleDelete}
+          aria-busy={isPending}
+          aria-disabled={isPending}
+          disabled={isPending}
+          className={`${isPending ? 'bg-medium-gray hover:bg-medium-gray cursor-not-allowed' : 'bg-red hover:bg-red-hover cursor-pointer'} text-body-l focus-visible:outline-red w-full rounded-[20px] px-4 py-2 font-bold text-white outline-offset-4 outline-transparent transition-colors focus-visible:outline-2`}
         >
-          Delete
+          {isPending ? 'Deleting Board...' : 'Delete'}
         </button>
         <button
           type="button"
-          className="bg-background-button-secondary text-main-purple text-body-l hover:bg-background-button-secondary-hover focus-visible:outline-main-purple w-full cursor-pointer rounded-[20px] px-4 py-2 font-bold outline-offset-4 outline-transparent transition-colors focus-visible:outline-2"
           onClick={handleCloseDeleteBoardModal}
+          aria-disabled={isPending}
+          disabled={isPending}
+          className={`${isPending ? 'bg-medium-gray hover:bg-medium-gray cursor-not-allowed text-white' : 'bg-background-button-secondary text-main-purple hover:bg-background-button-secondary-hover cursor-pointer'} focus-visible:outline-main-purple text-body-l w-full rounded-[20px] px-4 py-2 font-bold outline-offset-4 outline-transparent transition-colors focus-visible:outline-2`}
         >
           Cancel
         </button>
