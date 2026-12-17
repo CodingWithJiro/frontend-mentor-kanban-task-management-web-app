@@ -58,7 +58,7 @@ export default function DeleteBoardModal({
           aria-disabled={isPending}
           aria-describedby={error ? 'delete-board-error' : undefined}
           disabled={isPending}
-          className={`${isPending ? 'bg-medium-gray hover:bg-medium-gray cursor-not-allowed' : 'bg-red hover:bg-red-hover cursor-pointer'} text-body-l focus-visible:outline-red w-full rounded-[20px] px-4 py-2 font-bold text-white outline-offset-4 outline-transparent transition-colors focus-visible:outline-2`}
+          className="disabled:bg-medium-gray disabled:hover:bg-medium-gray bg-red hover:bg-red-hover text-body-l focus-visible:outline-red w-full cursor-pointer rounded-[20px] px-4 py-2 font-bold text-white outline-offset-4 outline-transparent transition-colors focus-visible:outline-2 disabled:cursor-not-allowed"
         >
           {isPending ? 'Deleting Board...' : 'Delete'}
         </button>
@@ -68,7 +68,7 @@ export default function DeleteBoardModal({
           onClick={handleCloseDeleteBoardModal}
           aria-disabled={isPending}
           disabled={isPending}
-          className={`${isPending ? 'bg-medium-gray hover:bg-medium-gray cursor-not-allowed text-white' : 'bg-background-button-secondary text-main-purple hover:bg-background-button-secondary-hover cursor-pointer'} focus-visible:outline-main-purple text-body-l w-full rounded-[20px] px-4 py-2 font-bold outline-offset-4 outline-transparent transition-colors focus-visible:outline-2`}
+          className="disabled:bg-medium-gray disabled:hover:bg-medium-gray bg-background-button-secondary text-main-purple hover:bg-background-button-secondary-hover focus-visible:outline-main-purple text-body-l w-full cursor-pointer rounded-[20px] px-4 py-2 font-bold outline-offset-4 outline-transparent transition-colors focus-visible:outline-2 disabled:cursor-not-allowed disabled:text-white"
         >
           Cancel
         </button>
