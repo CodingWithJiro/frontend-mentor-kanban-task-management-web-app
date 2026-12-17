@@ -46,7 +46,7 @@ export default function DeleteBoardModal({
           className="text-red text-body-l bg-red/20 mb-3 flex items-center justify-start gap-2 rounded-md px-4 py-2 font-bold"
         >
           <CircleAlert size={16} aria-hidden="true" />
-          {error.message || 'Something went wrong. Please try again.'}
+          {error.message || 'Something went wrong.'}
         </p>
       )}
 
