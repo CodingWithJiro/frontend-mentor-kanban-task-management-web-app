@@ -1,3 +1,5 @@
+'use client';
+
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import BoardActionsButton from './board-actions-button';
 import AddTaskButtonMobile from '../task/add-task-button-mobile';

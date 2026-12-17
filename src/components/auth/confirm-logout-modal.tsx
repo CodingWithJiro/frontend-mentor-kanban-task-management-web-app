@@ -20,7 +20,7 @@ export default function ConfirmLogoutModal({
 
   return (
     <dialog
-      className="bg-background-modal fixed top-1/2 left-1/2 w-[calc(100%-2rem)] max-w-90 -translate-x-1/2 -translate-y-1/2 rounded-md p-6 transition-colors backdrop:bg-black/75"
+      className="bg-background-modal fixed top-1/2 left-1/2 w-[calc(100%-2rem)] max-w-120 -translate-x-1/2 -translate-y-1/2 rounded-md p-6 transition-colors backdrop:bg-black/75"
       ref={confirmDialogRef}
       closedby="none"
     >
@@ -29,7 +29,7 @@ export default function ConfirmLogoutModal({
         Are you sure you want to log out
         <span className="text-main-purple">{` @${user?.username}`}</span>?
       </p>
-      <div className="relative flex flex-col items-center justify-center gap-4">
+      <div className="relative flex flex-col items-center justify-center gap-4 md:flex-row">
         {errorMessage && (
           <p className="text-red text-body-m absolute -top-4.5 left-2 w-full">
             {errorMessage}

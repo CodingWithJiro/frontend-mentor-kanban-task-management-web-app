@@ -4,6 +4,7 @@ import { apiFetch } from './api-client.service';
 export async function getBoards(): Promise<Board[]> {
   const response = await apiFetch('/api/boards');
   const data = await response.json();
+  if (!response.ok) throw new Error(data.message || 'Something went wrong.');
   const boards = data.boards;
   return boards;
 }
@@ -11,6 +12,44 @@ export async function getBoards(): Promise<Board[]> {
 export async function getBoard(boardId: number): Promise<Board> {
   const response = await apiFetch(`/api/boards/${boardId}`);
   const data = await response.json();
+  if (!response.ok) throw new Error(data.message || 'Something went wrong.');
   const board = data.board;
   return board;
+}
+
+export async function updateBoard(
+  boardId: number,
+  boardName: string,
+): Promise<Board> {
+  const response = await apiFetch(`/api/boards/${boardId}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: boardName }),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.message || 'Something went wrong.');
+  const board = data.board;
+  return board;
+}
+
+export async function createBoard(boardName: string): Promise<Board> {
+  const response = await apiFetch('/api/boards', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: boardName }),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.message || 'Something went wrong.');
+  const board = data.board;
+  return board;
+}
+
+export async function deleteBoard(boardId: number): Promise<string> {
+  const response = await apiFetch(`/api/boards/${boardId}`, {
+    method: 'DELETE',
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.message || 'Something went wrong.');
+  const message = data.message;
+  return message;
 }

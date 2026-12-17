@@ -1,20 +1,63 @@
-import type { ChangeEvent, FocusEvent, SubmitEvent } from 'react';
+import type {
+  ChangeEvent,
+  FocusEvent,
+  SubmitEvent,
+  KeyboardEvent,
+} from 'react';
 import { useRef, useState } from 'react';
-import { Board } from '@/types/board.type';
+import { useBoardStore } from '@/stores/board.store';
+import useBoards from './use-boards';
+import useUpdateBoard from './use-update-board';
+import useCreateBoard from './use-create-board';
 
-export default function useEditableBoardName(board: Board) {
-  const [boardName, setBoardName] = useState(board?.name ?? '');
-  const [originalBoardName, setOriginalBoardName] = useState(board?.name ?? '');
+export default function useEditableBoardName() {
+  const { data } = useBoards();
+  const { mutate } = useUpdateBoard();
+  const { mutate: mutateCreateBoard } = useCreateBoard();
+  const selectedBoardId = useBoardStore((state) => state.selectedBoardId);
+  const [boardName, setBoardName] = useState('');
   const [isEditingBoardName, setIsEditingBoardName] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const isCancellingRef = useRef(false);
+
+  const board = data?.find(({ id }) => id === selectedBoardId);
+  const hasNoBoards = data?.length === 0;
+  const finalBoardName = hasNoBoards ? 'Create new board' : (board?.name ?? '');
 
   const finishEditing = () => {
-    const isEmptyBoardName = !boardName.trim();
-    if (isEmptyBoardName) setBoardName(originalBoardName);
+    const trimmedBoardName = boardName.trim();
+    const isEmptyBoardName = !trimmedBoardName;
+    if (isEmptyBoardName) {
+      setIsEditingBoardName(false);
+      return;
+    }
+    if (hasNoBoards) {
+      mutateCreateBoard(trimmedBoardName, {
+        onSuccess: () => {
+          setIsEditingBoardName(false);
+        },
+      });
+      return;
+    }
+    const isInvalidBoard = !board;
+    const isInvalidSelectedBoardId = selectedBoardId === null;
+    if (isInvalidBoard || isInvalidSelectedBoardId) {
+      setIsEditingBoardName(false);
+      return;
+    }
+    const isSameBoardName = trimmedBoardName === board.name;
+    if (isSameBoardName) {
+      setIsEditingBoardName(false);
+      return;
+    }
+    mutate({
+      boardId: selectedBoardId,
+      boardName: trimmedBoardName,
+    });
     setIsEditingBoardName(false);
   };
   const handleBoardNameClick = () => {
-    setOriginalBoardName(boardName);
+    isCancellingRef.current = false;
+    setBoardName(board?.name ?? '');
     setIsEditingBoardName(true);
   };
   const handleBoardNameChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -24,21 +67,32 @@ export default function useEditableBoardName(board: Board) {
     e.preventDefault();
     finishEditing();
   };
+  const handleBoardNameKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Escape') {
+      isCancellingRef.current = true;
+      setIsEditingBoardName(false);
+    }
+  };
   const handleBoardNameFocus = (e: FocusEvent<HTMLInputElement>) => {
     e.target.select();
   };
   const handleBoardNameBlur = () => {
+    if (isCancellingRef.current) {
+      isCancellingRef.current = false;
+      return;
+    }
     finishEditing();
   };
 
   return {
     isEditingBoardName,
-    inputRef,
     boardName,
+    finalBoardName,
     handleBoardNameSubmit,
     handleBoardNameChange,
     handleBoardNameFocus,
     handleBoardNameBlur,
     handleBoardNameClick,
+    handleBoardNameKeyDown,
   };
 }

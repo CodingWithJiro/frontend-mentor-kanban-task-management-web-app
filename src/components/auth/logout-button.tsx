@@ -2,6 +2,7 @@
 
 import useLogoutButton from '@/hooks/use-logout-button';
 import ConfirmLogoutModal from './confirm-logout-modal';
+import ModalPortal from '../ui/modal-portal';
 
 export default function LogoutButton() {
   const {
@@ -38,13 +39,15 @@ export default function LogoutButton() {
         </svg>
         <span>Log Out</span>
       </button>
-      <ConfirmLogoutModal
-        confirmDialogRef={confirmDialogRef}
-        onLogout={handleLogout}
-        onCancel={handleCloseConfirmModal}
-        isLoggingOut={isLoggingOut}
-        errorMessage={errorMessage}
-      />
+      <ModalPortal>
+        <ConfirmLogoutModal
+          confirmDialogRef={confirmDialogRef}
+          onLogout={handleLogout}
+          onCancel={handleCloseConfirmModal}
+          isLoggingOut={isLoggingOut}
+          errorMessage={errorMessage}
+        />
+      </ModalPortal>
     </>
   );
 }

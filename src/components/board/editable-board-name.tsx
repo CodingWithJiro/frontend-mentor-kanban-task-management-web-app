@@ -1,22 +1,19 @@
 'use client';
+
 import useEditableBoardName from '@/hooks/use-editable-board-name';
-import { Board } from '@/types/board.type';
 
-interface EditableBoardNameProps {
-  board: Board;
-}
-
-export default function EditableBoardName({ board }: EditableBoardNameProps) {
+export default function EditableBoardName() {
   const {
     isEditingBoardName,
-    inputRef,
     boardName,
+    finalBoardName,
     handleBoardNameBlur,
     handleBoardNameChange,
     handleBoardNameClick,
     handleBoardNameFocus,
     handleBoardNameSubmit,
-  } = useEditableBoardName(board);
+    handleBoardNameKeyDown,
+  } = useEditableBoardName();
 
   return (
     <>
@@ -29,7 +26,6 @@ export default function EditableBoardName({ board }: EditableBoardNameProps) {
           <input
             className="text-heading-l text-foreground focus-visible:outline-main-purple bg-transparent font-bold outline-offset-4 outline-transparent transition-colors"
             id="board-name"
-            ref={inputRef}
             size={12}
             type="text"
             maxLength={50}
@@ -37,6 +33,7 @@ export default function EditableBoardName({ board }: EditableBoardNameProps) {
             onChange={handleBoardNameChange}
             onBlur={handleBoardNameBlur}
             onFocus={handleBoardNameFocus}
+            onKeyDown={handleBoardNameKeyDown}
             autoFocus
           />
         </form>
@@ -45,13 +42,13 @@ export default function EditableBoardName({ board }: EditableBoardNameProps) {
           type="button"
           className="focus-visible:outline-main-purple cursor-pointer outline-transparent transition-colors focus-visible:outline-offset-4"
           onClick={handleBoardNameClick}
-          aria-label={`Edit board name: ${boardName}`}
+          aria-label={`Edit board name: ${finalBoardName}`}
         >
           <h2
             className="text-heading-l xs:max-w-45 max-w-30 truncate font-bold transition-colors"
-            title={boardName}
+            title={finalBoardName}
           >
-            {boardName ? boardName : 'Create your board'}
+            {finalBoardName}
           </h2>
         </button>
       )}

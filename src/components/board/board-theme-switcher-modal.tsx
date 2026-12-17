@@ -22,7 +22,7 @@ export default function BoardThemeSwitcherModal({
 
   return (
     <dialog
-      className="bg-background-modal fixed top-20 left-1/2 w-66 -translate-x-1/2 rounded-lg p-4 transition-colors backdrop:bg-transparent"
+      className="bg-background-modal fixed top-20 left-1/2 w-66 -translate-x-1/2 rounded-lg p-4 transition-colors backdrop:bg-black/50"
       ref={dialogRef}
       closedby="none"
     >
@@ -30,7 +30,7 @@ export default function BoardThemeSwitcherModal({
       <section className="mb-4 px-2">
         <AllBoardList />
         <div className="-ml-6 flex flex-col">
-          <CreateNewBoardButton />
+          <CreateNewBoardButton onClick={onClose} />
         </div>
         <hr className="bg-medium-gray/30 mx-auto mt-2 mb-3.5 h-px border-0" />
         <div className="-ml-6 flex flex-col">
