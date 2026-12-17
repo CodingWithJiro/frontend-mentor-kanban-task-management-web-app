@@ -10,6 +10,7 @@ export default function useEditBoardModal(
   const { mutate, isPending } = useUpdateBoard();
   const [boardName, setBoardName] = useState(selectedBoard.name);
   const [boardNameError, setBoardNameError] = useState('');
+  const [saveError, setSaveError] = useState('');
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -30,6 +31,14 @@ export default function useEditBoardModal(
       return;
     }
     if (!selectedBoard.id) return;
+    const isSameBoardName = validationResult.data.name === selectedBoard.name;
+    if (isSameBoardName) {
+      setBoardNameError('');
+      setSaveError('');
+      handleCloseEditBoardModal();
+      return;
+    }
+    setSaveError('');
     mutate(
       {
         boardId: selectedBoard.id,
@@ -38,17 +47,23 @@ export default function useEditBoardModal(
       {
         onSuccess: () => {
           setBoardNameError('');
+          setSaveError('');
           handleCloseEditBoardModal();
+        },
+        onError: (error) => {
+          setSaveError(error.message || 'Something went wrong.');
         },
       },
     );
   };
   const handleBoardNameChange = (e: ChangeEvent<HTMLInputElement>) => {
     setBoardNameError('');
+    setSaveError('');
     setBoardName(e.target.value);
   };
   const handleClose = () => {
     setBoardNameError('');
+    setSaveError('');
     handleCloseEditBoardModal();
   };
 
@@ -60,5 +75,6 @@ export default function useEditBoardModal(
     boardNameError,
     isPending,
     dialogRef,
+    saveError,
   };
 }

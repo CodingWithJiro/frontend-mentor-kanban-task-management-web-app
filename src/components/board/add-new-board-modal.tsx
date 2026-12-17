@@ -17,6 +17,7 @@ export default function AddNewBoardModal({
     boardName,
     boardNameError,
     isPending,
+    createError,
     handleBoardNameChange,
     handleSubmit,
     handleClose,
@@ -31,6 +32,7 @@ export default function AddNewBoardModal({
       boardName={boardName}
       boardNameError={boardNameError}
       isPending={isPending}
+      createError={createError}
       modalTitle="Add New Board"
       actionName="Create New Board"
       pendingActionName="Creating Board..."

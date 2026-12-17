@@ -1,4 +1,5 @@
 import type { ChangeEvent, Ref, SubmitEvent } from 'react';
+import { CircleAlert } from 'lucide-react';
 import CloseButton from '../ui/close-button';
 
 interface BoardModalProps {
@@ -8,6 +9,8 @@ interface BoardModalProps {
   handleClose: () => void;
   boardName: string;
   boardNameError: string;
+  createError?: string;
+  saveError?: string;
   isPending: boolean;
   modalTitle: string;
   actionName: string;
@@ -25,6 +28,8 @@ export default function BoardModal({
   modalTitle,
   actionName,
   pendingActionName,
+  createError,
+  saveError,
 }: BoardModalProps) {
   return (
     <dialog
@@ -68,7 +73,7 @@ export default function BoardModal({
             </p>
           )}
         </div>
-        <fieldset className="mb-6">
+        <fieldset className={`${createError || saveError ? 'mb-3' : 'mb-6'}`}>
           <legend className="text-heading-s mb-2 font-bold">
             Board Columns
           </legend>
@@ -109,10 +114,39 @@ export default function BoardModal({
             + Add New Column
           </button>
         </fieldset>
+        {createError && (
+          <p
+            role="alert"
+            id="create-board-error"
+            aria-atomic="true"
+            className="text-red text-body-l bg-red/20 mb-3 flex items-center justify-start gap-2 rounded-md px-4 py-2 font-bold"
+          >
+            <CircleAlert size={16} aria-hidden="true" />
+            {createError}
+          </p>
+        )}
+        {saveError && (
+          <p
+            role="alert"
+            id="save-board-error"
+            aria-atomic="true"
+            className="text-red text-body-l bg-red/20 mb-3 flex items-center justify-start gap-2 rounded-md px-4 py-2 font-bold"
+          >
+            <CircleAlert size={16} aria-hidden="true" />
+            {saveError}
+          </p>
+        )}
         <button
           type="submit"
           disabled={isPending}
           aria-busy={isPending}
+          aria-describedby={
+            createError
+              ? 'create-board-error'
+              : saveError
+                ? 'save-board-error'
+                : undefined
+          }
           className="disabled:bg-medium-gray disabled:hover:bg-medium-gray bg-main-purple hover:bg-main-purple-hover text-body-l focus-visible:outline-main-purple w-full cursor-pointer rounded-[20px] p-2 font-bold text-white outline-offset-4 outline-transparent transition-colors disabled:cursor-not-allowed"
         >
           {isPending ? pendingActionName : actionName}

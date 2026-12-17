@@ -9,6 +9,7 @@ export default function useAddNewBoardModal(
   const { mutate, isPending } = useCreateBoard();
   const [boardName, setBoardName] = useState('');
   const [boardNameError, setBoardNameError] = useState('');
+  const [createError, setCreateError] = useState('');
   const setSelectedBoardId = useBoardStore((state) => state.setSelectedBoardId);
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
@@ -19,22 +20,29 @@ export default function useAddNewBoardModal(
       setBoardNameError(errorMessage);
       return;
     }
+    setCreateError('');
     mutate(validationResult.data.name, {
       onSuccess: (newBoard) => {
         setBoardName('');
         setBoardNameError('');
+        setCreateError('');
         setSelectedBoardId(newBoard.id);
         handleCloseAddNewBoardModal();
+      },
+      onError: (error) => {
+        setCreateError(error.message || 'Something went wrong.');
       },
     });
   };
   const handleBoardNameChange = (e: ChangeEvent<HTMLInputElement>) => {
     setBoardNameError('');
+    setCreateError('');
     setBoardName(e.target.value);
   };
   const handleClose = () => {
     setBoardName('');
     setBoardNameError('');
+    setCreateError('');
     handleCloseAddNewBoardModal();
   };
 
@@ -42,6 +50,7 @@ export default function useAddNewBoardModal(
     boardName,
     boardNameError,
     isPending,
+    createError,
     handleBoardNameChange,
     handleSubmit,
     handleClose,

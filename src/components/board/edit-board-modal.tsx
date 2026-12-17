@@ -19,6 +19,7 @@ export default function EditBoardModal({
     boardNameError,
     isPending,
     dialogRef,
+    saveError,
   } = useEditBoardModal(handleCloseEditBoardModal, selectedBoard);
 
   return (
@@ -30,6 +31,7 @@ export default function EditBoardModal({
       boardName={boardName}
       boardNameError={boardNameError}
       isPending={isPending}
+      saveError={saveError}
       modalTitle="Edit Board"
       actionName="Save Changes"
       pendingActionName="Saving Changes..."
