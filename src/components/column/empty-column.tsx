@@ -15,7 +15,7 @@ export default function EmptyColumn() {
         <button
           type="button"
           onClick={handleOpenEditBoardModal}
-          className="bg-main-purple text-heading-m hover:bg-main-purple-hover focus-visible:outline-main-purple cursor-pointer rounded-3xl px-4.5 py-4 font-bold outline-2 outline-offset-4 outline-transparent transition-colors"
+          className="bg-main-purple text-heading-m hover:bg-main-purple-hover focus-visible:outline-main-purple cursor-pointer rounded-3xl px-4.5 py-4 font-bold text-white outline-2 outline-offset-4 outline-transparent transition-colors"
         >
           + Add New Column
         </button>
