@@ -15,11 +15,16 @@ export default function EditBoardModal({
     handleBoardNameChange,
     handleClose,
     handleSubmit,
+    handleAddNewColumn,
+    handleColumnNameChange,
+    handleColumnColorChange,
+    handleRemoveColumn,
     boardName,
     boardNameError,
     isPending,
     dialogRef,
     saveError,
+    columns,
   } = useEditBoardModal(handleCloseEditBoardModal, selectedBoard);
 
   return (
@@ -28,6 +33,10 @@ export default function EditBoardModal({
       handleBoardNameChange={handleBoardNameChange}
       handleClose={handleClose}
       handleSubmit={handleSubmit}
+      handleAddNewColumn={handleAddNewColumn}
+      handleColumnNameChange={handleColumnNameChange}
+      handleColumnColorChange={handleColumnColorChange}
+      handleRemoveColumn={handleRemoveColumn}
       boardName={boardName}
       boardNameError={boardNameError}
       isPending={isPending}
@@ -35,6 +44,7 @@ export default function EditBoardModal({
       modalTitle="Edit Board"
       actionName="Save Changes"
       pendingActionName="Saving Changes..."
+      columns={columns}
     />
   );
 }

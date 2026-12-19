@@ -1,4 +1,5 @@
 import type { ChangeEvent, Ref, SubmitEvent } from 'react';
+import { ColumnInput } from '@/types/column.type';
 import { CircleAlert } from 'lucide-react';
 import CloseButton from '../ui/close-button';
 
@@ -7,6 +8,10 @@ interface BoardModalProps {
   handleBoardNameChange: (e: ChangeEvent<HTMLInputElement>) => void;
   handleSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
   handleClose: () => void;
+  handleAddNewColumn: () => void;
+  handleColumnNameChange: (targetId: string, inputValue: string) => void;
+  handleColumnColorChange: (targetId: string, inputValue: string) => void;
+  handleRemoveColumn: (targetId: string) => void;
   boardName: string;
   boardNameError: string;
   createError?: string;
@@ -15,6 +20,7 @@ interface BoardModalProps {
   modalTitle: string;
   actionName: string;
   pendingActionName: string;
+  columns: ColumnInput[];
 }
 
 export default function BoardModal({
@@ -22,6 +28,10 @@ export default function BoardModal({
   handleBoardNameChange,
   handleClose,
   handleSubmit,
+  handleAddNewColumn,
+  handleColumnNameChange,
+  handleColumnColorChange,
+  handleRemoveColumn,
   boardName,
   boardNameError,
   isPending,
@@ -30,6 +40,7 @@ export default function BoardModal({
   pendingActionName,
   createError,
   saveError,
+  columns,
 }: BoardModalProps) {
   return (
     <dialog
@@ -79,36 +90,60 @@ export default function BoardModal({
           </legend>
 
           <ul className="mb-3 flex flex-col gap-3">
-            <li className="flex justify-between gap-4">
-              <input
-                type="text"
-                aria-label="Todo"
-                placeholder="Add column here"
-                className="border-medium-gray/25 text-body-l hover:border-main-purple focus-visible:border-main-purple placeholder:text-body-l placeholder:text-foreground/25 w-full rounded-sm border px-4 py-2 font-medium outline-none placeholder:font-medium"
-              />
-              <button
-                type="button"
-                aria-label="Remove column"
-                className="text-medium-gray hover:text-red focus-visible:text-red cursor-pointer transition-colors outline-none"
-              >
-                <svg
-                  width="14.85"
-                  height="14.85"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
+            {columns.map(({ id, name, color }) => (
+              <li key={id} className="flex items-center">
+                <label
+                  title="Choose column color"
+                  className="relative mr-2 size-6 shrink-0 cursor-pointer"
                 >
-                  <g fill="currentColor" fillRule="evenodd">
-                    <path d="m12.728 0 2.122 2.122L2.122 14.85 0 12.728z" />
-                    <path d="M0 2.122 2.122 0 14.85 12.728l-2.122 2.122z" />
-                  </g>
-                </svg>
-              </button>
-            </li>
+                  <input
+                    type="color"
+                    value={color}
+                    onChange={(e) =>
+                      handleColumnColorChange(id, e.target.value)
+                    }
+                    aria-label={`Choose column color for ${name}`}
+                    className="peer absolute inset-0 size-full cursor-pointer opacity-0"
+                  />
+                  <div
+                    className="peer-focus-visible:ring-main-purple outline-medium-gray peer-focus-visible:outline-main-purple size-6 rounded-full outline-1 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4"
+                    style={{ backgroundColor: color }}
+                  />
+                </label>
+                <input
+                  type="text"
+                  placeholder="Add column here"
+                  value={name}
+                  onChange={(e) => handleColumnNameChange(id, e.target.value)}
+                  className="border-medium-gray/25 text-body-l hover:border-main-purple focus-visible:border-main-purple placeholder:text-body-l placeholder:text-foreground/25 mr-4 w-full rounded-sm border px-4 py-2 font-medium outline-none placeholder:font-medium"
+                />
+                <button
+                  type="button"
+                  aria-label="Remove column"
+                  onClick={() => handleRemoveColumn(id)}
+                  disabled={isPending || columns.length === 1}
+                  className="text-medium-gray hover:text-red focus-visible:text-red disabled:text-medium-gray disabled:focus-visible:text-medium-gray ml-auto cursor-pointer transition-colors outline-none disabled:cursor-not-allowed disabled:opacity-30"
+                >
+                  <svg
+                    width="14.85"
+                    height="14.85"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <g fill="currentColor" fillRule="evenodd">
+                      <path d="m12.728 0 2.122 2.122L2.122 14.85 0 12.728z" />
+                      <path d="M0 2.122 2.122 0 14.85 12.728l-2.122 2.122z" />
+                    </g>
+                  </svg>
+                </button>
+              </li>
+            ))}
           </ul>
 
           <button
             type="button"
             disabled={isPending}
+            onClick={handleAddNewColumn}
             className="disabled:bg-medium-gray disabled:hover:bg-medium-gray bg-background-button-secondary hover:bg-background-button-secondary-hover text-main-purple text-body-l focus-visible:outline-main-purple w-full cursor-pointer rounded-[20px] p-2 font-bold outline-offset-4 outline-transparent transition-colors disabled:cursor-not-allowed disabled:text-white"
           >
             + Add New Column

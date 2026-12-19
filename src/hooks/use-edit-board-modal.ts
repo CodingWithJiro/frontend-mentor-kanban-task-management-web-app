@@ -1,5 +1,6 @@
 import { ChangeEvent, SubmitEvent, useEffect, useRef, useState } from 'react';
 import { createBoardSchema } from '../../shared/schemas/create-board.schema';
+import { ColumnInput } from '@/types/column.type';
 import useUpdateBoard from './use-update-board';
 import { Board } from '@/types/board.type';
 
@@ -11,6 +12,9 @@ export default function useEditBoardModal(
   const [boardName, setBoardName] = useState(selectedBoard.name);
   const [boardNameError, setBoardNameError] = useState('');
   const [saveError, setSaveError] = useState('');
+  const [columns, setColumns] = useState<ColumnInput[]>([
+    { id: crypto.randomUUID(), name: '', color: '#FFFFFF' },
+  ]);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -66,15 +70,50 @@ export default function useEditBoardModal(
     setSaveError('');
     handleCloseEditBoardModal();
   };
+  const handleAddNewColumn = () => {
+    setColumns((prev) => [
+      ...prev,
+      { id: crypto.randomUUID(), name: '', color: '#FFFFFF' },
+    ]);
+  };
+  const handleColumnNameChange = (targetId: string, inputValue: string) => {
+    setColumns((prev) =>
+      prev.map((column) => {
+        const isTargetColumn = column.id === targetId;
+        return isTargetColumn ? { ...column, name: inputValue } : column;
+      }),
+    );
+  };
+  const handleColumnColorChange = (targetId: string, inputValue: string) => {
+    setColumns((prev) =>
+      prev.map((column) => {
+        const isTargetColumn = column.id === targetId;
+        return isTargetColumn ? { ...column, color: inputValue } : column;
+      }),
+    );
+  };
+  const handleRemoveColumn = (targetId: string) => {
+    setColumns((prev) =>
+      prev.filter((column) => {
+        const isTargetColumn = column.id === targetId;
+        return !isTargetColumn;
+      }),
+    );
+  };
 
   return {
     handleBoardNameChange,
     handleClose,
     handleSubmit,
+    handleAddNewColumn,
+    handleColumnNameChange,
+    handleColumnColorChange,
+    handleRemoveColumn,
     boardName,
     boardNameError,
     isPending,
     dialogRef,
     saveError,
+    columns,
   };
 }
