@@ -7,3 +7,9 @@ export interface Column {
   createdAt: Date;
   updatedAt: Date;
 }
+
+export interface ColumnInput {
+  id: string;
+  name: string;
+  color: string;
+}
