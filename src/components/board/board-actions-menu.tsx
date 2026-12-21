@@ -12,6 +12,7 @@ export default function BoardActionsMenu() {
     handleCloseDeleteBoardModal,
     boardToEdit,
     boardToDelete,
+    columnsToEdit,
   } = useBoardActionsMenu();
 
   return (
@@ -68,12 +69,13 @@ export default function BoardActionsMenu() {
           </DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
-      {boardToEdit && (
+      {boardToEdit && columnsToEdit && (
         <ModalPortal>
           <EditBoardModal
             key={boardToEdit.id}
             handleCloseEditBoardModal={handleCloseEditBoardModal}
             selectedBoard={boardToEdit}
+            columns={columnsToEdit}
           />
         </ModalPortal>
       )}
