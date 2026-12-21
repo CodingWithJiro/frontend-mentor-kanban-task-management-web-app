@@ -3,8 +3,12 @@ import EditBoardModal from '../board/edit-board-modal';
 import ModalPortal from '../ui/modal-portal';
 
 export default function EmptyColumn() {
-  const { boardToEdit, handleOpenEditBoardModal, handleCloseEditBoardModal } =
-    useEmptyColumn();
+  const {
+    boardToEdit,
+    columnsToEdit,
+    handleOpenEditBoardModal,
+    handleCloseEditBoardModal,
+  } = useEmptyColumn();
 
   return (
     <>
@@ -20,12 +24,13 @@ export default function EmptyColumn() {
           + Add New Column
         </button>
       </div>
-      {boardToEdit && (
+      {boardToEdit && columnsToEdit && (
         <ModalPortal>
           <EditBoardModal
             key={boardToEdit.id}
             handleCloseEditBoardModal={handleCloseEditBoardModal}
             selectedBoard={boardToEdit}
+            columns={columnsToEdit}
           />
         </ModalPortal>
       )}
