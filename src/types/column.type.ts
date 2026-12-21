@@ -9,7 +9,8 @@ export interface Column {
 }
 
 export interface ColumnInput {
-  id: string;
+  clientId: string;
+  id?: number;
   name: string;
   color: string;
 }
