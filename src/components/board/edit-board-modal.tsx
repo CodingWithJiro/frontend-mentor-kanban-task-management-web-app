@@ -1,15 +1,18 @@
 import { Board } from '@/types/board.type';
 import BoardModal from './board-modal';
 import useEditBoardModal from '@/hooks/use-edit-board-modal';
+import { Column } from '@/types/column.type';
 
 interface EditBoardModalProps {
   handleCloseEditBoardModal: () => void;
   selectedBoard: Board;
+  columns: Column[];
 }
 
 export default function EditBoardModal({
   handleCloseEditBoardModal,
   selectedBoard,
+  columns,
 }: EditBoardModalProps) {
   const {
     handleBoardNameChange,
@@ -24,8 +27,8 @@ export default function EditBoardModal({
     isPending,
     dialogRef,
     saveError,
-    columns,
-  } = useEditBoardModal(handleCloseEditBoardModal, selectedBoard);
+    columnInputs,
+  } = useEditBoardModal(handleCloseEditBoardModal, selectedBoard, columns);
 
   return (
     <BoardModal
@@ -44,7 +47,7 @@ export default function EditBoardModal({
       modalTitle="Edit Board"
       actionName="Save Changes"
       pendingActionName="Saving Changes..."
-      columns={columns}
+      columnInputs={columnInputs}
     />
   );
 }

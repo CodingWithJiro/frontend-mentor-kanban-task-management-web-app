@@ -1,20 +1,37 @@
 import { ChangeEvent, SubmitEvent, useEffect, useRef, useState } from 'react';
 import { createBoardSchema } from '../../shared/schemas/create-board.schema';
-import { ColumnInput } from '@/types/column.type';
+import { Column, ColumnInput } from '@/types/column.type';
 import useUpdateBoard from './use-update-board';
 import { Board } from '@/types/board.type';
 
 export default function useEditBoardModal(
   handleCloseEditBoardModal: () => void,
   selectedBoard: Board,
+  columns: Column[],
 ) {
   const { mutate, isPending } = useUpdateBoard();
   const [boardName, setBoardName] = useState(selectedBoard.name);
   const [boardNameError, setBoardNameError] = useState('');
   const [saveError, setSaveError] = useState('');
-  const [columns, setColumns] = useState<ColumnInput[]>([
-    { id: crypto.randomUUID(), name: '', color: '#FFFFFF' },
-  ]);
+  const [columnInputs, setColumnInputs] = useState<ColumnInput[]>(() => {
+    const isEmptyColumn = columns.length === 0;
+    if (isEmptyColumn) {
+      const starterColumn = [
+        {
+          clientId: crypto.randomUUID(),
+          name: '',
+          color: '#FFFFFF',
+        },
+      ];
+      return starterColumn;
+    }
+    return columns.map(({ id, name, color }) => ({
+      clientId: crypto.randomUUID(),
+      id,
+      name,
+      color,
+    }));
+  });
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -71,34 +88,40 @@ export default function useEditBoardModal(
     handleCloseEditBoardModal();
   };
   const handleAddNewColumn = () => {
-    setColumns((prev) => [
-      ...prev,
-      { id: crypto.randomUUID(), name: '', color: '#FFFFFF' },
-    ]);
+    setColumnInputs((prev) => {
+      return [
+        ...prev,
+        {
+          clientId: crypto.randomUUID(),
+          name: '',
+          color: '#FFFFFF',
+        },
+      ];
+    });
   };
   const handleColumnNameChange = (targetId: string, inputValue: string) => {
-    setColumns((prev) =>
-      prev.map((column) => {
-        const isTargetColumn = column.id === targetId;
+    setColumnInputs((prev) => {
+      return prev.map((column) => {
+        const isTargetColumn = column.clientId === targetId;
         return isTargetColumn ? { ...column, name: inputValue } : column;
-      }),
-    );
+      });
+    });
   };
   const handleColumnColorChange = (targetId: string, inputValue: string) => {
-    setColumns((prev) =>
-      prev.map((column) => {
-        const isTargetColumn = column.id === targetId;
+    setColumnInputs((prev) => {
+      return prev.map((column) => {
+        const isTargetColumn = column.clientId === targetId;
         return isTargetColumn ? { ...column, color: inputValue } : column;
-      }),
-    );
+      });
+    });
   };
   const handleRemoveColumn = (targetId: string) => {
-    setColumns((prev) =>
-      prev.filter((column) => {
-        const isTargetColumn = column.id === targetId;
+    setColumnInputs((prev) => {
+      return prev.filter((column) => {
+        const isTargetColumn = column.clientId === targetId;
         return !isTargetColumn;
-      }),
-    );
+      });
+    });
   };
 
   return {
@@ -114,6 +137,6 @@ export default function useEditBoardModal(
     isPending,
     dialogRef,
     saveError,
-    columns,
+    columnInputs,
   };
 }

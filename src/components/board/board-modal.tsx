@@ -20,7 +20,7 @@ interface BoardModalProps {
   modalTitle: string;
   actionName: string;
   pendingActionName: string;
-  columns: ColumnInput[];
+  columnInputs: ColumnInput[];
 }
 
 export default function BoardModal({
@@ -40,7 +40,7 @@ export default function BoardModal({
   pendingActionName,
   createError,
   saveError,
-  columns,
+  columnInputs,
 }: BoardModalProps) {
   return (
     <dialog
@@ -90,8 +90,8 @@ export default function BoardModal({
           </legend>
 
           <ul className="mb-3 flex flex-col gap-3">
-            {columns.map(({ id, name, color }) => (
-              <li key={id} className="flex items-center">
+            {columnInputs.map(({ clientId, name, color }) => (
+              <li key={clientId} className="flex items-center">
                 <label
                   title="Choose column color"
                   className="relative mr-2 size-6 shrink-0 cursor-pointer"
@@ -100,7 +100,7 @@ export default function BoardModal({
                     type="color"
                     value={color}
                     onChange={(e) =>
-                      handleColumnColorChange(id, e.target.value)
+                      handleColumnColorChange(clientId, e.target.value)
                     }
                     aria-label={`Choose column color for ${name}`}
                     className="peer absolute inset-0 size-full cursor-pointer opacity-0"
@@ -114,14 +114,16 @@ export default function BoardModal({
                   type="text"
                   placeholder="Add column here"
                   value={name}
-                  onChange={(e) => handleColumnNameChange(id, e.target.value)}
+                  onChange={(e) =>
+                    handleColumnNameChange(clientId, e.target.value)
+                  }
                   className="border-medium-gray/25 text-body-l hover:border-main-purple focus-visible:border-main-purple placeholder:text-body-l placeholder:text-foreground/25 mr-4 w-full rounded-sm border px-4 py-2 font-medium outline-none placeholder:font-medium"
                 />
                 <button
                   type="button"
                   aria-label="Remove column"
-                  onClick={() => handleRemoveColumn(id)}
-                  disabled={isPending || columns.length === 1}
+                  onClick={() => handleRemoveColumn(clientId)}
+                  disabled={isPending || columnInputs.length === 1}
                   className="text-medium-gray hover:text-red focus-visible:text-red disabled:text-medium-gray disabled:focus-visible:text-medium-gray ml-auto cursor-pointer transition-colors outline-none disabled:cursor-not-allowed disabled:opacity-30"
                 >
                   <svg
