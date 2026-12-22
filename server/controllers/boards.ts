@@ -69,7 +69,8 @@ export async function updateBoard(req: Request, res: Response) {
     );
     return res.status(200).json({
       message: 'Board and columns updated successfully.',
-      board: updatedBoardWithColumns,
+      board: updatedBoardWithColumns.board,
+      columns: updatedBoardWithColumns.columns,
     });
   }
   const updatedBoard = await prisma.board.update({
