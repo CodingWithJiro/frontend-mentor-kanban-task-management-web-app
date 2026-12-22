@@ -13,4 +13,5 @@ export interface ColumnInput {
   id?: number;
   name: string;
   color: string;
+  error?: string;
 }
