@@ -3,7 +3,7 @@ import { authenticate } from '../middlewares/authenticate.ts';
 import { validateRequest } from '../middlewares/validate-request.ts';
 import { validateParameterIds } from '../middlewares/validate-parameter.ts';
 import { createBoardSchema } from '../../shared/schemas/create-board.schema.ts';
-import { updateBoardSchema } from '../schemas/update-board.schema.ts';
+import { updateBoardWithColumnsSchema } from '../../shared/schemas/update-board-with-columns.schema.ts';
 import {
   getBoards,
   getBoard,
@@ -21,7 +21,7 @@ router.patch(
   '/:boardId',
   authenticate,
   validateParameterIds,
-  validateRequest(updateBoardSchema),
+  validateRequest(updateBoardWithColumnsSchema),
   updateBoard,
 );
 router.delete('/:boardId', authenticate, validateParameterIds, deleteBoard);

@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import prisma from '../database/prisma.ts';
 import { getUserBoard } from '../services/resource-access.service.ts';
+import { updateBoardWithColumns } from '../services/update-board-with-columns.service.ts';
 
 export async function getBoards(req: Request, res: Response) {
   const userId = req.userId!;
@@ -51,11 +52,25 @@ export async function createBoard(req: Request, res: Response) {
 
 export async function updateBoard(req: Request, res: Response) {
   const userId = req.userId!;
-  const { name } = req.body;
+  const { name, columns } = req.body;
   const boardId = Number(req.params.boardId);
   const existingBoard = await getUserBoard(userId, boardId);
   if (!existingBoard) {
     return res.status(404).json({ message: 'Board not found.' });
+  }
+  if (columns) {
+    const updatedBoardWithColumns = await updateBoardWithColumns(
+      userId,
+      boardId,
+      {
+        name,
+        columns,
+      },
+    );
+    return res.status(200).json({
+      message: 'Board and columns updated successfully.',
+      board: updatedBoardWithColumns,
+    });
   }
   const updatedBoard = await prisma.board.update({
     where: { id: boardId },
