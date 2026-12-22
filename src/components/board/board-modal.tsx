@@ -90,7 +90,7 @@ export default function BoardModal({
           </legend>
 
           <ul className="mb-3 flex flex-col gap-3">
-            {columnInputs.map(({ clientId, name, color }) => (
+            {columnInputs.map(({ clientId, name, color, error }) => (
               <li key={clientId} className="flex items-center">
                 <label
                   title="Choose column color"
@@ -110,15 +110,30 @@ export default function BoardModal({
                     style={{ backgroundColor: color }}
                   />
                 </label>
-                <input
-                  type="text"
-                  placeholder="Add column here"
-                  value={name}
-                  onChange={(e) =>
-                    handleColumnNameChange(clientId, e.target.value)
-                  }
-                  className="border-medium-gray/25 text-body-l hover:border-main-purple focus-visible:border-main-purple placeholder:text-body-l placeholder:text-foreground/25 mr-4 w-full rounded-sm border px-4 py-2 font-medium outline-none placeholder:font-medium"
-                />
+                <label className="relative mr-4 w-full">
+                  <input
+                    type="text"
+                    placeholder="Add column here"
+                    value={name}
+                    aria-invalid={!!error}
+                    aria-describedby={
+                      error ? `column-error-${clientId}` : undefined
+                    }
+                    onChange={(e) =>
+                      handleColumnNameChange(clientId, e.target.value)
+                    }
+                    className={`${error ? 'border-red hover:border-red focus-visible:border-red' : 'border-medium-gray/25 hover:border-main-purple focus-visible:border-main-purple'} text-body-l placeholder:text-body-l placeholder:text-foreground/25 w-full rounded-sm border px-4 py-2 font-medium transition-colors outline-none placeholder:font-medium`}
+                  />
+                  {error && (
+                    <span
+                      id={`column-error-${clientId}`}
+                      role="alert"
+                      className="text-red text-body-l absolute top-2 right-4 font-medium"
+                    >
+                      Can&apos;t be empty
+                    </span>
+                  )}
+                </label>
                 <button
                   type="button"
                   aria-label="Remove column"

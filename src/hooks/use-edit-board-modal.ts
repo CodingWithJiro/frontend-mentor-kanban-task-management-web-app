@@ -1,15 +1,15 @@
 import { ChangeEvent, SubmitEvent, useEffect, useRef, useState } from 'react';
-import { createBoardSchema } from '../../shared/schemas/create-board.schema';
+import { updateBoardWithColumnsSchema } from '../../shared/schemas/update-board-with-columns.schema';
 import { Column, ColumnInput } from '@/types/column.type';
-import useUpdateBoard from './use-update-board';
 import { Board } from '@/types/board.type';
+import useUpdateBoardWithColumns from './use-update-board-with-columns';
 
 export default function useEditBoardModal(
   handleCloseEditBoardModal: () => void,
   selectedBoard: Board,
   columns: Column[],
 ) {
-  const { mutate, isPending } = useUpdateBoard();
+  const { mutate, isPending } = useUpdateBoardWithColumns();
   const [boardName, setBoardName] = useState(selectedBoard.name);
   const [boardNameError, setBoardNameError] = useState('');
   const [saveError, setSaveError] = useState('');
@@ -45,30 +45,52 @@ export default function useEditBoardModal(
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const validationResult = createBoardSchema.safeParse({ name: boardName });
+    setBoardNameError('');
+    setSaveError('');
+    setColumnInputs((prev) => {
+      return prev.map((column) => {
+        return { ...column, error: undefined };
+      });
+    });
+    const validationResult = updateBoardWithColumnsSchema.safeParse({
+      name: boardName,
+      columns: columnInputs,
+    });
     if (!validationResult.success) {
-      const errorMessage = validationResult.error.issues[0].message;
-      setBoardNameError(errorMessage);
+      const issues = validationResult.error.issues;
+      for (const issue of issues) {
+        const isBoardNameError = issue.path[0] === 'name';
+        const isColumnError = issue.path[0] === 'columns';
+        if (isBoardNameError) setBoardNameError(issue.message);
+        if (isColumnError) {
+          const columnIndex = issue.path[1];
+          setColumnInputs((prev) => {
+            return prev.map((column, index) => {
+              const isTargetColulmn = index === columnIndex;
+              return isTargetColulmn
+                ? { ...column, error: issue.message }
+                : column;
+            });
+          });
+        }
+      }
       return;
     }
     if (!selectedBoard.id) return;
-    const isSameBoardName = validationResult.data.name === selectedBoard.name;
-    if (isSameBoardName) {
-      setBoardNameError('');
-      setSaveError('');
-      handleCloseEditBoardModal();
-      return;
-    }
-    setSaveError('');
     mutate(
       {
         boardId: selectedBoard.id,
-        boardName: validationResult.data.name,
+        data: validationResult.data,
       },
       {
         onSuccess: () => {
           setBoardNameError('');
           setSaveError('');
+          setColumnInputs((prev) => {
+            return prev.map((column) => {
+              return { ...column, error: undefined };
+            });
+          });
           handleCloseEditBoardModal();
         },
         onError: (error) => {
@@ -84,6 +106,11 @@ export default function useEditBoardModal(
   };
   const handleClose = () => {
     setBoardNameError('');
+    setColumnInputs((prev) => {
+      return prev.map((column) => {
+        return { ...column, error: undefined };
+      });
+    });
     setSaveError('');
     handleCloseEditBoardModal();
   };
@@ -103,7 +130,9 @@ export default function useEditBoardModal(
     setColumnInputs((prev) => {
       return prev.map((column) => {
         const isTargetColumn = column.clientId === targetId;
-        return isTargetColumn ? { ...column, name: inputValue } : column;
+        return isTargetColumn
+          ? { ...column, name: inputValue, error: undefined }
+          : column;
       });
     });
   };
