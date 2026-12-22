@@ -1,3 +1,4 @@
+import type { UpdateBoardWithColumnsInput } from '../../shared/schemas/update-board-with-columns.schema';
 import type { Board } from '@/types/board.type';
 import { apiFetch } from './api-client.service';
 
@@ -30,6 +31,20 @@ export async function updateBoard(
   if (!response.ok) throw new Error(data.message || 'Something went wrong.');
   const board = data.board;
   return board;
+}
+
+export async function updateBoardWithColumns(
+  boardId: number,
+  data: UpdateBoardWithColumnsInput,
+) {
+  const response = await apiFetch(`/api/boards/${boardId}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.message || 'Something went wrong.');
+  return result;
 }
 
 export async function createBoard(boardName: string): Promise<Board> {
