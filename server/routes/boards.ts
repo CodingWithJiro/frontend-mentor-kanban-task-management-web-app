@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { authenticate } from '../middlewares/authenticate.ts';
 import { validateRequest } from '../middlewares/validate-request.ts';
 import { validateParameterIds } from '../middlewares/validate-parameter.ts';
-import { createBoardSchema } from '../../shared/schemas/create-board.schema.ts';
+import { createBoardWithColumnsSchema } from '../../shared/schemas/create-board-with-columns.schema.ts';
 import { updateBoardWithColumnsSchema } from '../../shared/schemas/update-board-with-columns.schema.ts';
 import {
   getBoards,
@@ -16,7 +16,12 @@ const router = Router();
 
 router.get('/', authenticate, getBoards);
 router.get('/:boardId', authenticate, validateParameterIds, getBoard);
-router.post('/', authenticate, validateRequest(createBoardSchema), createBoard);
+router.post(
+  '/',
+  authenticate,
+  validateRequest(createBoardWithColumnsSchema),
+  createBoard,
+);
 router.patch(
   '/:boardId',
   authenticate,

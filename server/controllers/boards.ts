@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import prisma from '../database/prisma.ts';
 import { getUserBoard } from '../services/resource-access.service.ts';
 import { updateBoardWithColumns } from '../services/update-board-with-columns.service.ts';
+import { createBoardWithColumns } from '../services/create-board-with-columns.service.ts';
 
 export async function getBoards(req: Request, res: Response) {
   const userId = req.userId!;
@@ -30,13 +31,24 @@ export async function getBoard(req: Request, res: Response) {
 
 export async function createBoard(req: Request, res: Response) {
   const userId = req.userId!;
-  const { name } = req.body;
+  const { name, columns } = req.body;
   const lastBoard = await prisma.board.findFirst({
     where: { userId },
     orderBy: { position: 'desc' },
     select: { position: true },
   });
   const position = lastBoard ? lastBoard.position + 1 : 1;
+  if (columns) {
+    const newBoardWithColumns = await createBoardWithColumns(userId, position, {
+      name,
+      columns,
+    });
+    return res.status(201).json({
+      message: 'Board and columns created successfully.',
+      board: newBoardWithColumns.board,
+      columns: newBoardWithColumns.columns,
+    });
+  }
   const board = await prisma.board.create({
     data: {
       name,
