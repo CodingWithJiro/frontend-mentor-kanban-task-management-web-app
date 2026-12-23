@@ -78,9 +78,9 @@ export default function BoardModal({
               id="board-name-error"
               role="alert"
               aria-atomic="true"
-              className="text-red absolute -bottom-4.5 left-0 text-[0.70rem] font-medium"
+              className="text-red text-body-l absolute top-2 right-4 font-medium"
             >
-              {boardNameError}
+              Can&apos;t be empty
             </p>
           )}
         </div>
@@ -113,7 +113,7 @@ export default function BoardModal({
                 <label className="relative mr-4 w-full">
                   <input
                     type="text"
-                    placeholder="Add column here"
+                    placeholder="e.g. Todo"
                     value={name}
                     aria-invalid={!!error}
                     aria-describedby={
