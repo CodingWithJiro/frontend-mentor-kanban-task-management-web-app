@@ -115,6 +115,7 @@ export default function useEditBoardModal(
     handleCloseEditBoardModal();
   };
   const handleAddNewColumn = () => {
+    setSaveError('');
     setColumnInputs((prev) => {
       return [
         ...prev,
@@ -127,6 +128,7 @@ export default function useEditBoardModal(
     });
   };
   const handleColumnNameChange = (targetId: string, inputValue: string) => {
+    setSaveError('');
     setColumnInputs((prev) => {
       return prev.map((column) => {
         const isTargetColumn = column.clientId === targetId;
@@ -137,6 +139,7 @@ export default function useEditBoardModal(
     });
   };
   const handleColumnColorChange = (targetId: string, inputValue: string) => {
+    setSaveError('');
     setColumnInputs((prev) => {
       return prev.map((column) => {
         const isTargetColumn = column.clientId === targetId;
@@ -145,6 +148,7 @@ export default function useEditBoardModal(
     });
   };
   const handleRemoveColumn = (targetId: string) => {
+    setSaveError('');
     setColumnInputs((prev) => {
       return prev.filter((column) => {
         const isTargetColumn = column.clientId === targetId;

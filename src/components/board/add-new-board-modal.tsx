@@ -14,13 +14,18 @@ export default function AddNewBoardModal({
   handleCloseAddNewBoardModal,
 }: AddNewBoardModalProps) {
   const {
+    handleBoardNameChange,
+    handleSubmit,
+    handleClose,
+    handleAddNewColumn,
+    handleColumnNameChange,
+    handleColumnColorChange,
+    handleRemoveColumn,
     boardName,
     boardNameError,
     isPending,
     createError,
-    handleBoardNameChange,
-    handleSubmit,
-    handleClose,
+    columnInputs,
   } = useAddNewBoardModal(handleCloseAddNewBoardModal);
 
   return (
@@ -29,6 +34,10 @@ export default function AddNewBoardModal({
       handleBoardNameChange={handleBoardNameChange}
       handleClose={handleClose}
       handleSubmit={handleSubmit}
+      handleAddNewColumn={handleAddNewColumn}
+      handleColumnNameChange={handleColumnNameChange}
+      handleColumnColorChange={handleColumnColorChange}
+      handleRemoveColumn={handleRemoveColumn}
       boardName={boardName}
       boardNameError={boardNameError}
       isPending={isPending}
@@ -36,6 +45,7 @@ export default function AddNewBoardModal({
       modalTitle="Add New Board"
       actionName="Create New Board"
       pendingActionName="Creating Board..."
+      columnInputs={columnInputs}
     />
   );
 }
