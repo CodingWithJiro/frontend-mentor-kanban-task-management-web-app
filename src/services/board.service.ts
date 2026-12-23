@@ -1,4 +1,5 @@
 import type { UpdateBoardWithColumnsInput } from '../../shared/schemas/update-board-with-columns.schema';
+import type { CreateBoardWithColumnsInput } from '../../shared/schemas/create-board-with-columns.schema';
 import type { Board } from '@/types/board.type';
 import { apiFetch } from './api-client.service';
 
@@ -57,6 +58,19 @@ export async function createBoard(boardName: string): Promise<Board> {
   if (!response.ok) throw new Error(data.message || 'Something went wrong.');
   const board = data.board;
   return board;
+}
+
+export async function createBoardWithColumns(
+  data: CreateBoardWithColumnsInput,
+) {
+  const response = await apiFetch('/api/boards', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.message || 'Something went wrong.');
+  return result;
 }
 
 export async function deleteBoard(boardId: number): Promise<string> {
