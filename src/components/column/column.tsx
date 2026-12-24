@@ -11,7 +11,7 @@ export default function Column({ name, color }: ColumnProps) {
         style={{ backgroundColor: color }}
         className="size-3.75 shrink-0 rounded-full"
       />
-      <h3 className="text-heading-s text-medium-gray font-bold uppercase">
+      <h3 className="text-heading-s text-medium-gray truncate font-bold uppercase">
         {name}
       </h3>
     </li>
