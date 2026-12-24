@@ -3,6 +3,8 @@ import { useBoardStore } from '@/stores/board.store';
 import { createBoardWithColumnsSchema } from '../../shared/schemas/create-board-with-columns.schema';
 import useCreateBoardWithColumns from './use-create-board-with-columns';
 import { ColumnInput } from '@/types/column.type';
+import { DragEndEvent } from '@dnd-kit/react';
+import { isSortable } from '@dnd-kit/react/sortable';
 
 export default function useAddNewBoardModal(
   handleCloseAddNewBoardModal: () => void,
@@ -131,6 +133,21 @@ export default function useAddNewBoardModal(
       });
     });
   };
+  const handleDragEnd = () => (event: DragEndEvent) => {
+    if (event.canceled) return;
+    const { source } = event.operation;
+    if (!source) return;
+    if (isSortable(source)) {
+      const { initialIndex, index } = source;
+      if (initialIndex === index) return;
+      setColumnInputs((prev) => {
+        const columnInputsUpdated = [...prev];
+        const [movedColumn] = columnInputsUpdated.splice(initialIndex, 1);
+        columnInputsUpdated.splice(index, 0, movedColumn);
+        return columnInputsUpdated;
+      });
+    }
+  };
 
   return {
     handleBoardNameChange,
@@ -140,6 +157,7 @@ export default function useAddNewBoardModal(
     handleColumnNameChange,
     handleColumnColorChange,
     handleRemoveColumn,
+    handleDragEnd,
     boardName,
     boardNameError,
     isPending,

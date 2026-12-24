@@ -21,6 +21,7 @@ export default function AddNewBoardModal({
     handleColumnNameChange,
     handleColumnColorChange,
     handleRemoveColumn,
+    handleDragEnd,
     boardName,
     boardNameError,
     isPending,
@@ -38,6 +39,7 @@ export default function AddNewBoardModal({
       handleColumnNameChange={handleColumnNameChange}
       handleColumnColorChange={handleColumnColorChange}
       handleRemoveColumn={handleRemoveColumn}
+      handleDragEnd={handleDragEnd}
       boardName={boardName}
       boardNameError={boardNameError}
       isPending={isPending}
