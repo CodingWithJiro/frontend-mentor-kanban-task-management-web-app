@@ -22,6 +22,7 @@ export default function EditBoardModal({
     handleColumnNameChange,
     handleColumnColorChange,
     handleRemoveColumn,
+    handleDragEnd,
     boardName,
     boardNameError,
     isPending,
@@ -40,6 +41,7 @@ export default function EditBoardModal({
       handleColumnNameChange={handleColumnNameChange}
       handleColumnColorChange={handleColumnColorChange}
       handleRemoveColumn={handleRemoveColumn}
+      handleDragEnd={handleDragEnd}
       boardName={boardName}
       boardNameError={boardNameError}
       isPending={isPending}

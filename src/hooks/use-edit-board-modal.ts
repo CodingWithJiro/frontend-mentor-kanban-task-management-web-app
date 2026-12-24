@@ -1,7 +1,9 @@
+import type { Column, ColumnInput } from '@/types/column.type';
+import type { DragEndEvent } from '@dnd-kit/react';
+import type { Board } from '@/types/board.type';
 import { ChangeEvent, SubmitEvent, useEffect, useRef, useState } from 'react';
 import { updateBoardWithColumnsSchema } from '../../shared/schemas/update-board-with-columns.schema';
-import { Column, ColumnInput } from '@/types/column.type';
-import { Board } from '@/types/board.type';
+import { isSortable } from '@dnd-kit/react/sortable';
 import useUpdateBoardWithColumns from './use-update-board-with-columns';
 
 export default function useEditBoardModal(
@@ -156,6 +158,21 @@ export default function useEditBoardModal(
       });
     });
   };
+  const handleDragEnd = (event: DragEndEvent) => {
+    if (event.canceled) return;
+    const { source } = event.operation;
+    if (!source) return;
+    if (isSortable(source)) {
+      const { initialIndex, index } = source;
+      if (initialIndex === index) return;
+      setColumnInputs((prev) => {
+        const columnInputsUpdated = [...prev];
+        const [movedColumn] = columnInputsUpdated.splice(initialIndex, 1);
+        columnInputsUpdated.splice(index, 0, movedColumn);
+        return columnInputsUpdated;
+      });
+    }
+  };
 
   return {
     handleBoardNameChange,
@@ -165,6 +182,7 @@ export default function useEditBoardModal(
     handleColumnNameChange,
     handleColumnColorChange,
     handleRemoveColumn,
+    handleDragEnd,
     boardName,
     boardNameError,
     isPending,

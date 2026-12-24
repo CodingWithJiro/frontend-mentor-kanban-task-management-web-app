@@ -1,7 +1,10 @@
 import type { ChangeEvent, Ref, SubmitEvent } from 'react';
+import type { DragEndEvent } from '@dnd-kit/react';
+import { DragDropProvider } from '@dnd-kit/react';
 import { ColumnInput } from '@/types/column.type';
 import { CircleAlert } from 'lucide-react';
 import CloseButton from '../ui/close-button';
+import SortableColumnModalList from '../column/sortable-column-modal-list';
 
 interface BoardModalProps {
   dialogRef: Ref<HTMLDialogElement | null>;
@@ -12,6 +15,7 @@ interface BoardModalProps {
   handleColumnNameChange: (targetId: string, inputValue: string) => void;
   handleColumnColorChange: (targetId: string, inputValue: string) => void;
   handleRemoveColumn: (targetId: string) => void;
+  handleDragEnd: (e: DragEndEvent) => void;
   boardName: string;
   boardNameError: string;
   createError?: string;
@@ -32,6 +36,7 @@ export default function BoardModal({
   handleColumnNameChange,
   handleColumnColorChange,
   handleRemoveColumn,
+  handleDragEnd,
   boardName,
   boardNameError,
   isPending,
@@ -88,75 +93,27 @@ export default function BoardModal({
           <legend className="text-heading-s mb-2 font-bold">
             Board Columns
           </legend>
-
-          <ul className="mb-3 flex flex-col gap-3">
-            {columnInputs.map(({ clientId, name, color, error }) => (
-              <li key={clientId} className="flex items-center">
-                <label
-                  title="Choose column color"
-                  className="relative mr-2 size-6 shrink-0 cursor-pointer"
-                >
-                  <input
-                    type="color"
-                    value={color}
-                    onChange={(e) =>
-                      handleColumnColorChange(clientId, e.target.value)
-                    }
-                    aria-label={`Choose column color for ${name}`}
-                    className="peer absolute inset-0 size-full cursor-pointer opacity-0"
+          <DragDropProvider onDragEnd={handleDragEnd}>
+            <ul className="mb-3 flex flex-col gap-3">
+              {columnInputs.map(({ clientId, name, color, error }, index) => {
+                return (
+                  <SortableColumnModalList
+                    key={clientId}
+                    clientId={clientId}
+                    index={index}
+                    name={name}
+                    color={color}
+                    error={error}
+                    isPending={isPending}
+                    columnInputs={columnInputs}
+                    handleColumnNameChange={handleColumnNameChange}
+                    handleColumnColorChange={handleColumnColorChange}
+                    handleRemoveColumn={handleRemoveColumn}
                   />
-                  <div
-                    className="peer-focus-visible:ring-main-purple outline-medium-gray peer-focus-visible:outline-main-purple size-6 rounded-full outline-1 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4"
-                    style={{ backgroundColor: color }}
-                  />
-                </label>
-                <label className="relative mr-4 w-full">
-                  <input
-                    type="text"
-                    placeholder="e.g. Todo"
-                    value={name}
-                    aria-invalid={!!error}
-                    aria-describedby={
-                      error ? `column-error-${clientId}` : undefined
-                    }
-                    onChange={(e) =>
-                      handleColumnNameChange(clientId, e.target.value)
-                    }
-                    className={`${error ? 'border-red hover:border-red focus-visible:border-red' : 'border-medium-gray/25 hover:border-main-purple focus-visible:border-main-purple'} text-body-l placeholder:text-body-l placeholder:text-foreground/25 w-full rounded-sm border px-4 py-2 font-medium transition-colors outline-none placeholder:font-medium`}
-                  />
-                  {error && (
-                    <span
-                      id={`column-error-${clientId}`}
-                      role="alert"
-                      className="text-red text-body-l absolute top-2 right-4 font-medium"
-                    >
-                      Can&apos;t be empty
-                    </span>
-                  )}
-                </label>
-                <button
-                  type="button"
-                  aria-label="Remove column"
-                  onClick={() => handleRemoveColumn(clientId)}
-                  disabled={isPending || columnInputs.length === 1}
-                  className="text-medium-gray hover:text-red focus-visible:text-red disabled:text-medium-gray disabled:focus-visible:text-medium-gray ml-auto cursor-pointer transition-colors outline-none disabled:cursor-not-allowed disabled:opacity-30"
-                >
-                  <svg
-                    width="14.85"
-                    height="14.85"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <g fill="currentColor" fillRule="evenodd">
-                      <path d="m12.728 0 2.122 2.122L2.122 14.85 0 12.728z" />
-                      <path d="M0 2.122 2.122 0 14.85 12.728l-2.122 2.122z" />
-                    </g>
-                  </svg>
-                </button>
-              </li>
-            ))}
-          </ul>
-
+                );
+              })}
+            </ul>
+          </DragDropProvider>
           <button
             type="button"
             disabled={isPending}
