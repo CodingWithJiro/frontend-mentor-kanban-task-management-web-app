@@ -40,7 +40,7 @@ export default function EditableBoardName() {
       ) : (
         <button
           type="button"
-          className="focus-visible:outline-main-purple cursor-pointer outline-transparent transition-colors focus-visible:outline-offset-4"
+          className="focus-visible:outline-main-purple hover:outline-main-purple cursor-pointer rounded-xs outline-2 outline-offset-4 outline-transparent transition-colors"
           onClick={handleBoardNameClick}
           aria-label={`Edit board name: ${finalBoardName}`}
         >
