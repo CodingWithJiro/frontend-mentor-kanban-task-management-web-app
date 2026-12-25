@@ -27,7 +27,7 @@ export default function BoardItem({
         ref={handleRef}
         type="button"
         aria-label={`Reorder ${name || 'board'}`}
-        className="text-medium-gray/50 focus-visible:outline-main-purple absolute top-1/2 left-0 -translate-y-1/2 cursor-grab touch-none rounded-full p-0.5 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 active:cursor-grabbing active:text-white"
+        className={`${isSelected ? 'text-white hover:text-white focus-visible:text-white focus-visible:outline-white' : 'text-medium-gray/50 hover:text-drag-handle-hover focus-visible:text-drag-handle-hover focus-visible:outline-main-purple'} absolute top-1/2 left-0 -translate-y-1/2 cursor-grab touch-none rounded-full p-0.5 -outline-offset-3 outline-transparent transition-colors focus-visible:outline-2 active:cursor-grabbing active:text-white`}
       >
         <GripVertical size={18} />
       </button>
