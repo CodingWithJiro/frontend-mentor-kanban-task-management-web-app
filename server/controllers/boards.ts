@@ -3,6 +3,7 @@ import prisma from '../database/prisma.ts';
 import { getUserBoard } from '../services/resource-access.service.ts';
 import { updateBoardWithColumns } from '../services/update-board-with-columns.service.ts';
 import { createBoardWithColumns } from '../services/create-board-with-columns.service.ts';
+import { reorderBoards } from '../services/reorder-boards.service.ts';
 
 export async function getBoards(req: Request, res: Response) {
   const userId = req.userId!;
@@ -26,6 +27,16 @@ export async function getBoard(req: Request, res: Response) {
   return res.status(200).json({
     message: 'Board data successfully obtained.',
     board,
+  });
+}
+
+export async function updateBoardsPosition(req: Request, res: Response) {
+  const userId = req.userId!;
+  const { boardIds } = req.body;
+  const newBoards = await reorderBoards(userId, { boardIds });
+  return res.status(200).json({
+    message: 'Boards reordered successfully.',
+    boards: newBoards,
   });
 }
 
