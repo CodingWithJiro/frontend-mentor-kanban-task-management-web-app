@@ -14,6 +14,7 @@
   --background-board-actions-menu: #ffffff;
   --background-button-secondary: #635fc71a;
   --background-button-secondary-hover: #635fc740;
+  --drag-handle-hover: #828fa3;
 }
 
 .dark {
@@ -28,6 +29,7 @@
   --background-board-actions-menu: #20212c;
   --background-button-secondary: #ffffff;
   --background-button-secondary-hover: #ffffff;
+  --drag-handle-hover: #ffffff;
 }
 
 @theme inline {
@@ -44,6 +46,7 @@
   --color-background-button-secondary-hover: var(
     --background-button-secondary-hover
   );
+  --color-drag-handle-hover: var(--drag-handle-hover);
   --font-sans: var(--font-plus-jakarta-sans);
   --color-main-purple: #635fc7;
   --color-main-purple-hover: #a8a4ff;

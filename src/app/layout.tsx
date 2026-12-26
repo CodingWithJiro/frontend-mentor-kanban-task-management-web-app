@@ -89,9 +89,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} antialiased`}
     >
-      <body className="flex min-h-full flex-col transition-colors">
+      <body className="h-dvh transition-colors">
         <QueryProvider>
           <ThemeProvider>
             <AuthProvider>{children}</AuthProvider>

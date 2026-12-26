@@ -11,6 +11,7 @@
     "server": "node --env-file=.env server/index.ts"
   },
   "dependencies": {
+    "@dnd-kit/react": "^0.5.4",
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
     "@radix-ui/react-dropdown-menu": "^2.2.1",

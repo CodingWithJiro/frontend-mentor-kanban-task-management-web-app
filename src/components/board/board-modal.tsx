@@ -1,12 +1,21 @@
 import type { ChangeEvent, Ref, SubmitEvent } from 'react';
+import type { DragEndEvent } from '@dnd-kit/react';
+import { DragDropProvider } from '@dnd-kit/react';
+import { ColumnInput } from '@/types/column.type';
 import { CircleAlert } from 'lucide-react';
 import CloseButton from '../ui/close-button';
+import SortableColumnModalList from '../column/sortable-column-modal-list';
 
 interface BoardModalProps {
   dialogRef: Ref<HTMLDialogElement | null>;
   handleBoardNameChange: (e: ChangeEvent<HTMLInputElement>) => void;
   handleSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
   handleClose: () => void;
+  handleAddNewColumn: () => void;
+  handleColumnNameChange: (targetId: string, inputValue: string) => void;
+  handleColumnColorChange: (targetId: string, inputValue: string) => void;
+  handleRemoveColumn: (targetId: string) => void;
+  handleDragEnd: (e: DragEndEvent) => void;
   boardName: string;
   boardNameError: string;
   createError?: string;
@@ -15,6 +24,7 @@ interface BoardModalProps {
   modalTitle: string;
   actionName: string;
   pendingActionName: string;
+  columnInputs: ColumnInput[];
 }
 
 export default function BoardModal({
@@ -22,6 +32,11 @@ export default function BoardModal({
   handleBoardNameChange,
   handleClose,
   handleSubmit,
+  handleAddNewColumn,
+  handleColumnNameChange,
+  handleColumnColorChange,
+  handleRemoveColumn,
+  handleDragEnd,
   boardName,
   boardNameError,
   isPending,
@@ -30,6 +45,7 @@ export default function BoardModal({
   pendingActionName,
   createError,
   saveError,
+  columnInputs,
 }: BoardModalProps) {
   return (
     <dialog
@@ -67,9 +83,9 @@ export default function BoardModal({
               id="board-name-error"
               role="alert"
               aria-atomic="true"
-              className="text-red absolute -bottom-4.5 left-0 text-[0.70rem] font-medium"
+              className="text-red text-body-l absolute top-2 right-4 font-medium"
             >
-              {boardNameError}
+              Can&apos;t be empty
             </p>
           )}
         </div>
@@ -77,38 +93,31 @@ export default function BoardModal({
           <legend className="text-heading-s mb-2 font-bold">
             Board Columns
           </legend>
-
-          <ul className="mb-3 flex flex-col gap-3">
-            <li className="flex justify-between gap-4">
-              <input
-                type="text"
-                aria-label="Todo"
-                placeholder="Add column here"
-                className="border-medium-gray/25 text-body-l hover:border-main-purple focus-visible:border-main-purple placeholder:text-body-l placeholder:text-foreground/25 w-full rounded-sm border px-4 py-2 font-medium outline-none placeholder:font-medium"
-              />
-              <button
-                type="button"
-                aria-label="Remove column"
-                className="text-medium-gray hover:text-red focus-visible:text-red cursor-pointer transition-colors outline-none"
-              >
-                <svg
-                  width="14.85"
-                  height="14.85"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <g fill="currentColor" fillRule="evenodd">
-                    <path d="m12.728 0 2.122 2.122L2.122 14.85 0 12.728z" />
-                    <path d="M0 2.122 2.122 0 14.85 12.728l-2.122 2.122z" />
-                  </g>
-                </svg>
-              </button>
-            </li>
-          </ul>
-
+          <DragDropProvider onDragEnd={handleDragEnd}>
+            <ul className="mb-3 flex flex-col gap-3">
+              {columnInputs.map(({ clientId, name, color, error }, index) => {
+                return (
+                  <SortableColumnModalList
+                    key={clientId}
+                    clientId={clientId}
+                    index={index}
+                    name={name}
+                    color={color}
+                    error={error}
+                    isPending={isPending}
+                    columnInputs={columnInputs}
+                    handleColumnNameChange={handleColumnNameChange}
+                    handleColumnColorChange={handleColumnColorChange}
+                    handleRemoveColumn={handleRemoveColumn}
+                  />
+                );
+              })}
+            </ul>
+          </DragDropProvider>
           <button
             type="button"
             disabled={isPending}
+            onClick={handleAddNewColumn}
             className="disabled:bg-medium-gray disabled:hover:bg-medium-gray bg-background-button-secondary hover:bg-background-button-secondary-hover text-main-purple text-body-l focus-visible:outline-main-purple w-full cursor-pointer rounded-[20px] p-2 font-bold outline-offset-4 outline-transparent transition-colors disabled:cursor-not-allowed disabled:text-white"
           >
             + Add New Column
