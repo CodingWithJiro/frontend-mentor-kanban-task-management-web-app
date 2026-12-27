@@ -11,6 +11,10 @@ export default function AddNewTaskModal({
   handleCloseModal,
 }: AddNewTaskModalProps) {
   return (
-    <TaskModal dialogRef={dialogRef} handleCloseModal={handleCloseModal} />
+    <TaskModal
+      dialogRef={dialogRef}
+      modalTitle="Add New Task"
+      handleCloseModal={handleCloseModal}
+    />
   );
 }
