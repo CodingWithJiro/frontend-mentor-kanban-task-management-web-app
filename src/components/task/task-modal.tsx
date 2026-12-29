@@ -1,16 +1,22 @@
+import type { SubtaskInput } from '@/types/subtask.type';
 import { ChangeEvent, Ref } from 'react';
 import * as Select from '@radix-ui/react-select';
 import CloseButton from '../ui/close-button';
-import Image from 'next/image';
 import SortableSubtaskModalList from '../subtask/sortable-subtask-modal-list';
+import Image from 'next/image';
 
 interface TaskModalProps {
   dialogRef: Ref<HTMLDialogElement | null>;
   modalTitle: string;
   taskTitle: string;
   taskDescription: string;
+  subtaskInputs: SubtaskInput[];
   handleTaskTitleChange: (e: ChangeEvent<HTMLInputElement>) => void;
   handleTaskDescriptionChange: (e: ChangeEvent<HTMLTextAreaElement>) => void;
+  handleSubtaskInputChange: (
+    e: ChangeEvent<HTMLInputElement>,
+    targetId: string,
+  ) => void;
   handleCloseModal: () => void;
 }
 
@@ -19,8 +25,10 @@ export default function TaskModal({
   modalTitle,
   taskTitle,
   taskDescription,
+  subtaskInputs,
   handleTaskTitleChange,
   handleTaskDescriptionChange,
+  handleSubtaskInputChange,
   handleCloseModal,
 }: TaskModalProps) {
   const sampleColumns = [
@@ -81,8 +89,15 @@ export default function TaskModal({
         />
         <fieldset>
           <legend className="text-heading-s mb-2 font-bold">Subtasks</legend>
-          <ul className="mb-3">
-            <SortableSubtaskModalList />
+          <ul className="mb-3 flex flex-col gap-3">
+            {subtaskInputs.map(({ clientId, title }) => (
+              <SortableSubtaskModalList
+                title={title}
+                key={clientId}
+                clientId={clientId}
+                handleSubtaskInputChange={handleSubtaskInputChange}
+              />
+            ))}
           </ul>
           <button
             type="button"

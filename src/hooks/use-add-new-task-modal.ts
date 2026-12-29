@@ -18,11 +18,26 @@ export default function useAddNewTaskModal() {
   const handleTaskDescriptionChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     setTaskDescription(e.target.value);
   };
+  const handleSubtaskInputChange = (
+    e: ChangeEvent<HTMLInputElement>,
+    targetId: string,
+  ) => {
+    setSubtaskInputs((prev) =>
+      prev.map((subtask) => {
+        const isTargetSubtask = subtask.clientId === targetId;
+        return isTargetSubtask
+          ? { ...subtask, title: e.target.value }
+          : subtask;
+      }),
+    );
+  };
 
   return {
     taskTitle,
     taskDescription,
+    subtaskInputs,
     handleTaskTitleChange,
     handleTaskDescriptionChange,
+    handleSubtaskInputChange,
   };
 }

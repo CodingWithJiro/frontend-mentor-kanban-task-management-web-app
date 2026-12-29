@@ -1,6 +1,20 @@
 import { GripVertical } from 'lucide-react';
+import { ChangeEvent } from 'react';
 
-export default function SortableSubtaskModalList() {
+interface SortableSubtaskModalListProps {
+  title: string;
+  clientId: string;
+  handleSubtaskInputChange: (
+    e: ChangeEvent<HTMLInputElement>,
+    targetId: string,
+  ) => void;
+}
+
+export default function SortableSubtaskModalList({
+  title,
+  clientId,
+  handleSubtaskInputChange,
+}: SortableSubtaskModalListProps) {
   return (
     <li className="relative flex items-center">
       <button
@@ -13,6 +27,8 @@ export default function SortableSubtaskModalList() {
       <label className="mr-4 w-full">
         <input
           type="text"
+          value={title}
+          onChange={(e) => handleSubtaskInputChange(e, clientId)}
           placeholder="e.g. Doom must take a boom boom."
           className="placeholder:text-body-l placeholder:text-foreground/25 text-body-l border-medium-gray/25 hover:border-main-purple focus-visible:border-main-purple w-full rounded-sm border px-4 py-2 font-medium transition-colors outline-none placeholder:font-medium"
         />

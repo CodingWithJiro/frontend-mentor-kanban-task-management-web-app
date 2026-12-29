@@ -14,8 +14,10 @@ export default function AddNewTaskModal({
   const {
     taskTitle,
     taskDescription,
+    subtaskInputs,
     handleTaskTitleChange,
     handleTaskDescriptionChange,
+    handleSubtaskInputChange,
   } = useAddNewTaskModal();
 
   return (
@@ -24,8 +26,10 @@ export default function AddNewTaskModal({
       modalTitle="Add New Task"
       taskTitle={taskTitle}
       taskDescription={taskDescription}
+      subtaskInputs={subtaskInputs}
       handleTaskTitleChange={handleTaskTitleChange}
       handleTaskDescriptionChange={handleTaskDescriptionChange}
+      handleSubtaskInputChange={handleSubtaskInputChange}
       handleCloseModal={handleCloseModal}
     />
   );
