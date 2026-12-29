@@ -17,6 +17,7 @@ interface TaskModalProps {
     e: ChangeEvent<HTMLInputElement>,
     targetId: string,
   ) => void;
+  handleAddNewSubtask: () => void;
   handleCloseModal: () => void;
 }
 
@@ -29,6 +30,7 @@ export default function TaskModal({
   handleTaskTitleChange,
   handleTaskDescriptionChange,
   handleSubtaskInputChange,
+  handleAddNewSubtask,
   handleCloseModal,
 }: TaskModalProps) {
   const sampleColumns = [
@@ -101,6 +103,7 @@ export default function TaskModal({
           </ul>
           <button
             type="button"
+            onClick={handleAddNewSubtask}
             className="disabled:bg-medium-gray disabled:hover:bg-medium-gray bg-background-button-secondary hover:bg-background-button-secondary-hover text-main-purple text-body-l focus-visible:outline-main-purple mb-6 w-full cursor-pointer rounded-[20px] p-2 font-bold outline-offset-4 outline-transparent transition-colors disabled:cursor-not-allowed disabled:text-white"
           >
             + Add New Subtask

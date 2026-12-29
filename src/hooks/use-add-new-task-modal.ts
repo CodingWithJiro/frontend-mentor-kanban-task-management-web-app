@@ -31,6 +31,16 @@ export default function useAddNewTaskModal() {
       }),
     );
   };
+  const handleAddNewSubtask = () => {
+    setSubtaskInputs((prev) => [
+      ...prev,
+      {
+        clientId: crypto.randomUUID(),
+        title: '',
+        isCompleted: false,
+      },
+    ]);
+  };
 
   return {
     taskTitle,
@@ -39,5 +49,6 @@ export default function useAddNewTaskModal() {
     handleTaskTitleChange,
     handleTaskDescriptionChange,
     handleSubtaskInputChange,
+    handleAddNewSubtask,
   };
 }

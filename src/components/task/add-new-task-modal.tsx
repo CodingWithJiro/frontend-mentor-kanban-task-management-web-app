@@ -18,6 +18,7 @@ export default function AddNewTaskModal({
     handleTaskTitleChange,
     handleTaskDescriptionChange,
     handleSubtaskInputChange,
+    handleAddNewSubtask,
   } = useAddNewTaskModal();
 
   return (
@@ -30,6 +31,7 @@ export default function AddNewTaskModal({
       handleTaskTitleChange={handleTaskTitleChange}
       handleTaskDescriptionChange={handleTaskDescriptionChange}
       handleSubtaskInputChange={handleSubtaskInputChange}
+      handleAddNewSubtask={handleAddNewSubtask}
       handleCloseModal={handleCloseModal}
     />
   );
