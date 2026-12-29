@@ -7,7 +7,9 @@ interface TaskModalProps {
   dialogRef: Ref<HTMLDialogElement | null>;
   modalTitle: string;
   taskTitle: string;
+  taskDescription: string;
   handleTaskTitleChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  handleTaskDescriptionChange: (e: ChangeEvent<HTMLTextAreaElement>) => void;
   handleCloseModal: () => void;
 }
 
@@ -15,7 +17,9 @@ export default function TaskModal({
   dialogRef,
   modalTitle,
   taskTitle,
+  taskDescription,
   handleTaskTitleChange,
+  handleTaskDescriptionChange,
   handleCloseModal,
 }: TaskModalProps) {
   const sampleColumns = [
@@ -70,6 +74,8 @@ export default function TaskModal({
         <textarea
           id="task-description"
           placeholder="e.g. New mask. Same task. New mask. Same task. New mask. Same task. New mask. Same task."
+          value={taskDescription}
+          onChange={(e) => handleTaskDescriptionChange(e)}
           className="placeholder:text-body-l placeholder:text-foreground/25 text-body-l border-medium-gray/25 hover:border-main-purple focus-visible:border-main-purple mb-6 min-h-28 w-full resize-y rounded-sm border px-4 py-2 font-medium transition-colors outline-none placeholder:font-medium"
         />
         <fieldset>
