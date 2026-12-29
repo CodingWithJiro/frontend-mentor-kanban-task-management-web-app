@@ -1,4 +1,4 @@
-import { Ref } from 'react';
+import { ChangeEvent, Ref } from 'react';
 import * as Select from '@radix-ui/react-select';
 import CloseButton from '../ui/close-button';
 import Image from 'next/image';
@@ -6,12 +6,16 @@ import Image from 'next/image';
 interface TaskModalProps {
   dialogRef: Ref<HTMLDialogElement | null>;
   modalTitle: string;
+  taskTitle: string;
+  handleTaskTitleChange: (e: ChangeEvent<HTMLInputElement>) => void;
   handleCloseModal: () => void;
 }
 
 export default function TaskModal({
   dialogRef,
   modalTitle,
+  taskTitle,
+  handleTaskTitleChange,
   handleCloseModal,
 }: TaskModalProps) {
   const sampleColumns = [
@@ -51,6 +55,8 @@ export default function TaskModal({
         <input
           type="text"
           id="task-title"
+          value={taskTitle}
+          onChange={(e) => handleTaskTitleChange(e)}
           required
           placeholder="e.g. Start doomsday"
           className="placeholder:text-body-l placeholder:text-foreground/25 text-body-l border-medium-gray/25 hover:border-main-purple focus-visible:border-main-purple mb-6 w-full rounded-sm border px-4 py-2 font-medium transition-colors outline-none placeholder:font-medium"
