@@ -8,18 +8,20 @@ interface SortableSubtaskModalListProps {
     e: ChangeEvent<HTMLInputElement>,
     targetId: string,
   ) => void;
+  handleRemoveSubtask: (targetId: string) => void;
 }
 
 export default function SortableSubtaskModalList({
   title,
   clientId,
   handleSubtaskInputChange,
+  handleRemoveSubtask,
 }: SortableSubtaskModalListProps) {
   return (
     <li className="relative flex items-center">
       <button
         type="button"
-        aria-label="Reorder subtask"
+        aria-label={`Reorder ${title || 'subtask'}`}
         className="text-medium-gray/50 focus-visible:outline-main-purple hover:text-drag-handle-hover focus-visible:text-drag-handle-hover absolute top-1/2 -left-6 -translate-y-1/2 cursor-grab touch-none rounded-full p-0.5 transition-colors focus-visible:outline-2 active:cursor-grabbing active:text-white md:-left-7"
       >
         <GripVertical size={18} />
@@ -35,7 +37,8 @@ export default function SortableSubtaskModalList({
       </label>
       <button
         type="button"
-        aria-label="Remove column"
+        aria-label={`Remove ${title || 'subtask'}`}
+        onClick={() => handleRemoveSubtask(clientId)}
         className="text-medium-gray hover:text-red focus-visible:text-red disabled:text-medium-gray disabled:focus-visible:text-medium-gray ml-auto cursor-pointer transition-colors outline-none disabled:cursor-not-allowed disabled:opacity-30"
       >
         <svg

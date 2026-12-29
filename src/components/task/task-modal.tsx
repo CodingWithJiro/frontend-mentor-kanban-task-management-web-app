@@ -18,6 +18,7 @@ interface TaskModalProps {
     targetId: string,
   ) => void;
   handleAddNewSubtask: () => void;
+  handleRemoveSubtask: (targetId: string) => void;
   handleCloseModal: () => void;
 }
 
@@ -31,6 +32,7 @@ export default function TaskModal({
   handleTaskDescriptionChange,
   handleSubtaskInputChange,
   handleAddNewSubtask,
+  handleRemoveSubtask,
   handleCloseModal,
 }: TaskModalProps) {
   const sampleColumns = [
@@ -98,6 +100,7 @@ export default function TaskModal({
                 key={clientId}
                 clientId={clientId}
                 handleSubtaskInputChange={handleSubtaskInputChange}
+                handleRemoveSubtask={handleRemoveSubtask}
               />
             ))}
           </ul>

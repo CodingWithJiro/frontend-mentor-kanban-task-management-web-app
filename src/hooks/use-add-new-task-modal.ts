@@ -41,6 +41,14 @@ export default function useAddNewTaskModal() {
       },
     ]);
   };
+  const handleRemoveSubtask = (targetId: string) => {
+    setSubtaskInputs((prev) =>
+      prev.filter((subtask) => {
+        const isTargetSubtask = subtask.clientId === targetId;
+        return !isTargetSubtask;
+      }),
+    );
+  };
 
   return {
     taskTitle,
@@ -50,5 +58,6 @@ export default function useAddNewTaskModal() {
     handleTaskDescriptionChange,
     handleSubtaskInputChange,
     handleAddNewSubtask,
+    handleRemoveSubtask,
   };
 }
