@@ -1,6 +1,15 @@
+import { GripVertical } from 'lucide-react';
+
 export default function SortableSubtaskModalList() {
   return (
-    <li className="flex items-center">
+    <li className="relative flex items-center">
+      <button
+        type="button"
+        aria-label="Reorder subtask"
+        className="text-medium-gray/50 focus-visible:outline-main-purple hover:text-drag-handle-hover focus-visible:text-drag-handle-hover absolute top-1/2 -left-6 -translate-y-1/2 cursor-grab touch-none rounded-full p-0.5 transition-colors focus-visible:outline-2 active:cursor-grabbing active:text-white md:-left-7"
+      >
+        <GripVertical size={18} />
+      </button>
       <label className="mr-4 w-full">
         <input
           type="text"
