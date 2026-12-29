@@ -1,4 +1,5 @@
 import type { SubtaskInput } from '@/types/subtask.type';
+import { DragDropProvider, type DragEndEvent } from '@dnd-kit/react';
 import { ChangeEvent, Ref } from 'react';
 import * as Select from '@radix-ui/react-select';
 import CloseButton from '../ui/close-button';
@@ -19,6 +20,7 @@ interface TaskModalProps {
   ) => void;
   handleAddNewSubtask: () => void;
   handleRemoveSubtask: (targetId: string) => void;
+  handleDragEnd: (e: DragEndEvent) => void;
   handleCloseModal: () => void;
 }
 
@@ -33,6 +35,7 @@ export default function TaskModal({
   handleSubtaskInputChange,
   handleAddNewSubtask,
   handleRemoveSubtask,
+  handleDragEnd,
   handleCloseModal,
 }: TaskModalProps) {
   const sampleColumns = [
@@ -93,17 +96,20 @@ export default function TaskModal({
         />
         <fieldset>
           <legend className="text-heading-s mb-2 font-bold">Subtasks</legend>
-          <ul className="mb-3 flex flex-col gap-3">
-            {subtaskInputs.map(({ clientId, title }) => (
-              <SortableSubtaskModalList
-                title={title}
-                key={clientId}
-                clientId={clientId}
-                handleSubtaskInputChange={handleSubtaskInputChange}
-                handleRemoveSubtask={handleRemoveSubtask}
-              />
-            ))}
-          </ul>
+          <DragDropProvider onDragEnd={handleDragEnd}>
+            <ul className="mb-3 flex flex-col gap-3">
+              {subtaskInputs.map(({ clientId, title }, index) => (
+                <SortableSubtaskModalList
+                  key={clientId}
+                  title={title}
+                  index={index}
+                  clientId={clientId}
+                  handleSubtaskInputChange={handleSubtaskInputChange}
+                  handleRemoveSubtask={handleRemoveSubtask}
+                />
+              ))}
+            </ul>
+          </DragDropProvider>
           <button
             type="button"
             onClick={handleAddNewSubtask}

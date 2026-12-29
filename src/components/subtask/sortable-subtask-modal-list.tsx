@@ -1,9 +1,11 @@
+import { useSortable } from '@dnd-kit/react/sortable';
 import { GripVertical } from 'lucide-react';
 import { ChangeEvent } from 'react';
 
 interface SortableSubtaskModalListProps {
   title: string;
   clientId: string;
+  index: number;
   handleSubtaskInputChange: (
     e: ChangeEvent<HTMLInputElement>,
     targetId: string,
@@ -14,12 +16,19 @@ interface SortableSubtaskModalListProps {
 export default function SortableSubtaskModalList({
   title,
   clientId,
+  index,
   handleSubtaskInputChange,
   handleRemoveSubtask,
 }: SortableSubtaskModalListProps) {
+  const { ref, handleRef, isDragging } = useSortable({ id: clientId, index });
+
   return (
-    <li className="relative flex items-center">
+    <li
+      ref={ref}
+      className={`${isDragging ? 'opacity-50' : 'opacity-100'} relative flex items-center`}
+    >
       <button
+        ref={handleRef}
         type="button"
         aria-label={`Reorder ${title || 'subtask'}`}
         className="text-medium-gray/50 focus-visible:outline-main-purple hover:text-drag-handle-hover focus-visible:text-drag-handle-hover absolute top-1/2 -left-6 -translate-y-1/2 cursor-grab touch-none rounded-full p-0.5 transition-colors focus-visible:outline-2 active:cursor-grabbing active:text-white md:-left-7"

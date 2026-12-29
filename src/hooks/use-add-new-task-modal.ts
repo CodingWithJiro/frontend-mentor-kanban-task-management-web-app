@@ -1,4 +1,6 @@
 import type { SubtaskInput } from '@/types/subtask.type';
+import type { DragEndEvent } from '@dnd-kit/react';
+import { isSortable } from '@dnd-kit/react/sortable';
 import { ChangeEvent, useState } from 'react';
 
 export default function useAddNewTaskModal() {
@@ -49,6 +51,21 @@ export default function useAddNewTaskModal() {
       }),
     );
   };
+  const handleDragEnd = (e: DragEndEvent) => {
+    if (e.canceled) return;
+    const { source } = e.operation;
+    if (!source) return;
+    if (isSortable(source)) {
+      const { initialIndex, index } = source;
+      if (initialIndex === index) return;
+      setSubtaskInputs((prev) => {
+        const subtaskInputsUpdated = [...prev];
+        const [movedSubtask] = subtaskInputsUpdated.splice(initialIndex, 1);
+        subtaskInputsUpdated.splice(index, 0, movedSubtask);
+        return subtaskInputsUpdated;
+      });
+    }
+  };
 
   return {
     taskTitle,
@@ -59,5 +76,6 @@ export default function useAddNewTaskModal() {
     handleSubtaskInputChange,
     handleAddNewSubtask,
     handleRemoveSubtask,
+    handleDragEnd,
   };
 }
