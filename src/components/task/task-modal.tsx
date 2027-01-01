@@ -151,8 +151,10 @@ export default function TaskModal({
           <Select.Trigger
             className={`border-medium-gray/25 hover:border-main-purple focus-visible:border-main-purple text-body-l group flex w-full cursor-pointer items-center justify-between rounded-sm border px-4 py-2 font-medium transition-colors outline-none ${createError ? 'mb-3' : 'mb-6'}`}
           >
-            <Select.Value />
-            <Select.Icon>
+            <span className="truncate pr-4">
+              <Select.Value />
+            </span>
+            <Select.Icon className="shrink-0">
               <Image
                 src="/icons/icon-chevron-down.svg"
                 width={10}
@@ -180,7 +182,7 @@ export default function TaskModal({
                 <Select.Item
                   key={id}
                   value={String(id)}
-                  className="hover:text-main-purple focus-visible:text-main-purple cursor-pointer rounded-md underline-offset-4 transition-colors outline-none focus-visible:underline"
+                  className="hover:text-main-purple focus-visible:text-main-purple cursor-pointer truncate rounded-md underline-offset-4 transition-colors outline-none focus-visible:underline"
                 >
                   <Select.ItemText>{name}</Select.ItemText>
                 </Select.Item>
@@ -212,5 +214,3 @@ export default function TaskModal({
     </dialog>
   );
 }
-
-
