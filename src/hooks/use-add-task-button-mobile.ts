@@ -27,5 +27,13 @@ export default function useAddTaskButtonMobile() {
     setIsOpen(false);
   };
 
-  return { isDisabled, isOpen, dialogRef, handleOpenModal, handleCloseModal };
+  return {
+    isDisabled,
+    isOpen,
+    dialogRef,
+    selectedBoardId,
+    columns,
+    handleOpenModal,
+    handleCloseModal,
+  };
 }
