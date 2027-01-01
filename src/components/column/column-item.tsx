@@ -26,7 +26,10 @@ export default function ColumnItem({
               style={{ backgroundColor: color }}
               className="size-3.75 shrink-0 rounded-full"
             />
-            <h3 className="text-heading-s text-medium-gray tracking-heading-s truncate font-bold uppercase">
+            <h3
+              title={`${name} (${tasks.length})`}
+              className="text-heading-s text-medium-gray tracking-heading-s truncate font-bold uppercase"
+            >
               {`${name} (${tasks.length})`}
             </h3>
           </header>
