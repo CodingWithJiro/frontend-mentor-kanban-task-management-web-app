@@ -4,8 +4,15 @@ import ModalPortal from '../ui/modal-portal';
 import AddNewTaskModal from './add-new-task-modal';
 
 export default function AddTaskButtonMobile() {
-  const { isDisabled, isOpen, dialogRef, handleOpenModal, handleCloseModal } =
-    useAddTaskButtonMobile();
+  const {
+    isDisabled,
+    isOpen,
+    dialogRef,
+    selectedBoardId,
+    columns,
+    handleOpenModal,
+    handleCloseModal,
+  } = useAddTaskButtonMobile();
 
   return (
     <>
@@ -25,12 +32,16 @@ export default function AddTaskButtonMobile() {
           alt=""
         />
       </button>
-      <ModalPortal>
-        <AddNewTaskModal
-          dialogRef={dialogRef}
-          handleCloseModal={handleCloseModal}
-        />
-      </ModalPortal>
+      {selectedBoardId && columns && (
+        <ModalPortal>
+          <AddNewTaskModal
+            dialogRef={dialogRef}
+            handleCloseModal={handleCloseModal}
+            boardId={selectedBoardId}
+            columns={columns}
+          />
+        </ModalPortal>
+      )}
     </>
   );
 }
