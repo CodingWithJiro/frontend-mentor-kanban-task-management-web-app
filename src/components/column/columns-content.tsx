@@ -1,6 +1,6 @@
 import useColumns from '@/hooks/use-columns';
 import EmptyColumn from './empty-column';
-import Column from './column';
+import ColumnItem from './column-item';
 
 interface ColumnsContentProps {
   selectedBoardId: number;
@@ -16,9 +16,17 @@ export default function ColumnsContent({
     <section className="h-full overflow-auto">
       {hasNoColumns && <EmptyColumn />}
       {columns && !hasNoColumns && (
-        <ul className="flex items-center gap-6 px-4 py-6">
+        <ul className="flex items-start gap-6 px-4 py-6">
           {columns.map(({ id, name, color }) => {
-            return <Column key={id} name={name} color={color} />;
+            return (
+              <ColumnItem
+                key={id}
+                name={name}
+                color={color}
+                boardId={selectedBoardId}
+                columnId={id}
+              />
+            );
           })}
         </ul>
       )}
