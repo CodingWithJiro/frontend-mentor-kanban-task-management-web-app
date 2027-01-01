@@ -6,6 +6,8 @@ interface SortableSubtaskModalListProps {
   title: string;
   clientId: string;
   index: number;
+  error: string | undefined;
+  isPending: boolean;
   handleSubtaskInputChange: (
     e: ChangeEvent<HTMLInputElement>,
     targetId: string,
@@ -17,6 +19,8 @@ export default function SortableSubtaskModalList({
   title,
   clientId,
   index,
+  error,
+  isPending,
   handleSubtaskInputChange,
   handleRemoveSubtask,
 }: SortableSubtaskModalListProps) {
@@ -35,19 +39,31 @@ export default function SortableSubtaskModalList({
       >
         <GripVertical size={18} />
       </button>
-      <label className="mr-4 w-full">
+      <label className="relative mr-4 w-full">
         <input
           type="text"
           value={title}
+          aria-invalid={!!error}
+          aria-describedby={error ? `subtask-error-${clientId}` : undefined}
           onChange={(e) => handleSubtaskInputChange(e, clientId)}
-          placeholder="e.g. Doom must take a boom boom."
-          className="placeholder:text-body-l placeholder:text-foreground/25 text-body-l border-medium-gray/25 hover:border-main-purple focus-visible:border-main-purple w-full rounded-sm border px-4 py-2 font-medium transition-colors outline-none placeholder:font-medium"
+          placeholder="e.g. Brainstorm."
+          className={`placeholder:text-body-l placeholder:text-foreground/25 text-body-l w-full rounded-sm border px-4 py-2 font-medium transition-colors outline-none placeholder:font-medium ${error ? 'border-red hover:border-red focus-visible:border-red' : 'border-medium-gray/25 hover:border-main-purple focus-visible:border-main-purple'}`}
         />
+        {error && (
+          <span
+            id={`subtask-error-${clientId}`}
+            role="alert"
+            className="text-red text-body-l absolute top-2 right-4 font-medium"
+          >
+            Can&apos;t be empty
+          </span>
+        )}
       </label>
       <button
         type="button"
         aria-label={`Remove ${title || 'subtask'}`}
         onClick={() => handleRemoveSubtask(clientId)}
+        disabled={isPending}
         className="text-medium-gray hover:text-red focus-visible:text-red disabled:text-medium-gray disabled:focus-visible:text-medium-gray ml-auto cursor-pointer transition-colors outline-none disabled:cursor-not-allowed disabled:opacity-30"
       >
         <svg
