@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import prisma from '../database/prisma.ts';
 import { getNormalizedDescription } from '../utils/description.ts';
+import { createTaskWithSubtasks } from '../services/create-task-with-subtasks.service.ts';
 import {
   getBoardColumn,
   getColumnTask,
@@ -54,7 +55,7 @@ export async function getTask(req: Request, res: Response) {
 
 export async function createTask(req: Request, res: Response) {
   const userId = req.userId!;
-  const { title, description } = req.body;
+  const { title, description, subtasks } = req.body;
   const normalizedDescription = getNormalizedDescription(description);
   const boardId = Number(req.params.boardId);
   const board = await getUserBoard(userId, boardId);
@@ -72,6 +73,22 @@ export async function createTask(req: Request, res: Response) {
     select: { position: true },
   });
   const position = lastTask ? lastTask.position + 1 : 1;
+  if (subtasks) {
+    const newTaskWithSubtasks = await createTaskWithSubtasks(
+      columnId,
+      position,
+      {
+        title,
+        description,
+        subtasks,
+      },
+    );
+    return res.status(201).json({
+      message: 'Task and subtasks created successfully.',
+      task: newTaskWithSubtasks.task,
+      subtasks: newTaskWithSubtasks.subtasks,
+    });
+  }
   const task = await prisma.task.create({
     data: {
       title,
