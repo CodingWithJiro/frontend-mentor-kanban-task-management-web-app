@@ -46,7 +46,7 @@ export default function ColumnItem({
             <li>
               <button
                 type="button"
-                className="border-foreground/50 bg-background-task-item/50 hover:border-main-purple hover:bg-background-task-item hover:text-main-purple text-heading-m text-foreground/50 flex min-h-22.5 w-full cursor-pointer items-center justify-center gap-4 rounded-lg border-2 border-dashed font-bold transition-colors lg:invisible lg:opacity-0 lg:group-focus-within:visible lg:group-focus-within:opacity-100 lg:group-hover:visible lg:group-hover:opacity-100"
+                className="border-foreground/50 bg-background-task-item/50 hover:border-main-purple hover:bg-background-task-item hover:text-main-purple text-heading-m text-foreground/50 focus-visible:border-main-purple focus-visible:text-main-purple flex min-h-22.5 w-full cursor-pointer items-center justify-center gap-4 rounded-lg border-2 border-dashed font-bold transition-colors outline-none lg:invisible lg:opacity-0 lg:group-focus-within:visible lg:group-focus-within:opacity-100 lg:group-hover:visible lg:group-hover:opacity-100"
               >
                 + Add new task
               </button>
