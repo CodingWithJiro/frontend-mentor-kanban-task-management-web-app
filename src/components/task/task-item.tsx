@@ -1,4 +1,4 @@
-import useSubtasks from '@/hooks/use-subtasks';
+import useTaskItem from '@/hooks/use-task-item';
 
 interface TaskItemProps {
   title: string;
@@ -13,11 +13,11 @@ export default function TaskItem({
   columnId,
   taskId,
 }: TaskItemProps) {
-  const { data: subtasks } = useSubtasks(boardId, columnId, taskId);
-  const totalSubtasks = subtasks?.length;
-  const totalCompletedSubtasks = subtasks?.filter(
-    ({ isCompleted }) => isCompleted,
-  ).length;
+  const { subtasks, totalSubtasks, totalCompletedSubtasks } = useTaskItem(
+    boardId,
+    columnId,
+    taskId,
+  );
 
   return (
     <li>
