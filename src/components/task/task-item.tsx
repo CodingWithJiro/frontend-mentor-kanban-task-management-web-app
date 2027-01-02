@@ -23,9 +23,9 @@ export default function TaskItem({
     <li>
       <button
         type="button"
-        className="drop-shadow-task-item bg-background-task-item hover:outline-main-purple focus-visible:outline-main-purple group flex size-full cursor-pointer flex-col items-start gap-2 rounded-lg px-4 py-6 outline-2 outline-transparent transition-colors"
+        className="drop-shadow-task-item bg-background-task-item hover:outline-main-purple focus-visible:outline-main-purple group/task flex size-full cursor-pointer flex-col items-start gap-2 rounded-lg px-4 py-6 outline-2 outline-transparent transition-colors"
       >
-        <p className="text-heading-m group-hover:text-task-title-hover font-bold transition-colors">
+        <p className="text-heading-m group-hover/task:text-task-title-hover font-bold transition-colors">
           {title}
         </p>
         {subtasks && (

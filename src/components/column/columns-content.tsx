@@ -16,7 +16,7 @@ export default function ColumnsContent({
     <section className="h-full overflow-auto">
       {hasNoColumns && <EmptyColumn />}
       {columns && !hasNoColumns && (
-        <ul className="flex items-start gap-6 px-4 py-6">
+        <ul className="flex min-h-full items-stretch gap-6 px-4 py-6">
           {columns.map(({ id, name, color }) => {
             return (
               <ColumnItem
