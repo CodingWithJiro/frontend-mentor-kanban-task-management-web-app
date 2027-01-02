@@ -4,6 +4,7 @@ import TaskDetailsModal from './task-details-modal';
 
 interface TaskItemProps {
   title: string;
+  description: string | null;
   boardId: number;
   columnId: number;
   taskId: number;
@@ -11,6 +12,7 @@ interface TaskItemProps {
 
 export default function TaskItem({
   title,
+  description,
   boardId,
   columnId,
   taskId,
@@ -47,9 +49,14 @@ export default function TaskItem({
           )}
         </button>
       </li>
-      {isTaskDetailsOpen && (
+      {isTaskDetailsOpen && subtasks && (
         <ModalPortal>
           <TaskDetailsModal
+            title={title}
+            description={description}
+            subtasks={subtasks}
+            totalSubtasks={totalSubtasks}
+            totalCompletedSubtasks={totalCompletedSubtasks}
             handleCloseTaskDetailsModal={handleCloseTaskDetailsModal}
           />
         </ModalPortal>

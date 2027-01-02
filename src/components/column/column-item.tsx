@@ -34,10 +34,11 @@ export default function ColumnItem({
             </h3>
           </header>
           <ul className="flex flex-col gap-5">
-            {tasks.map(({ id, title }) => (
+            {tasks.map(({ id, title, description }) => (
               <TaskItem
                 key={id}
                 title={title}
+                description={description}
                 boardId={boardId}
                 columnId={columnId}
                 taskId={id}
